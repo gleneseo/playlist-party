@@ -9,7 +9,7 @@ function SignOutButton() {
 
   async function handleClick() {
     await signOut();
-    router.push("/sign-in");
+    router.push("/");
     router.refresh();
   }
 

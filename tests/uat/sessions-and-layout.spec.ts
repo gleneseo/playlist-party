@@ -49,7 +49,7 @@ test.describe("staying signed in", () => {
 
     await first.getByRole("button", { name: "C", exact: true }).click();
     await first.getByRole("menuitem", { name: "Log Out" }).click();
-    await expect(first).toHaveURL(/\/sign-in$/);
+    await expect(first).toHaveURL(/\/$/);
 
     await second.goto("/lists");
     await expect(second).toHaveURL(/\/sign-in$/);
