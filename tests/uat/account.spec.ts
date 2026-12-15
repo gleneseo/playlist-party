@@ -214,9 +214,11 @@ test.describe("coming back to the account page", () => {
     ).toBeVisible();
     await page.getByRole("button", { name: /^[A-Z]$/ }).click();
     await page.getByRole("menuitem", { name: "Log Out" }).click();
-    await expect(page).toHaveURL(/\/sign-in$/);
+    await expect(page).toHaveURL(/\/$/);
 
     // Signing in again, and moving about by links, without reloading the page.
+    await page.getByRole("link", { name: "Log In" }).click();
+    await expect(page).toHaveURL(/\/sign-in$/);
     await page.locator("#email").fill(`again-${person.email}`);
     await page.locator("#password").fill(OLD_PASSWORD);
     await page
@@ -335,8 +337,10 @@ test.describe("a shared computer", () => {
     await expect(emailForm(page).getByText(first.email)).toBeVisible();
     await page.getByRole("button", { name: /^[A-Z]$/ }).click();
     await page.getByRole("menuitem", { name: "Log Out" }).click();
-    await expect(page).toHaveURL(/\/sign-in$/);
+    await expect(page).toHaveURL(/\/$/);
 
+    await page.getByRole("link", { name: "Log In" }).click();
+    await expect(page).toHaveURL(/\/sign-in$/);
     await page.locator("#email").fill(second.email);
     await page.locator("#password").fill(second.password);
     await page

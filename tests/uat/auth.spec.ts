@@ -143,7 +143,7 @@ test.describe("signing up", () => {
 
     await page.getByRole("button", { name: "R", exact: true }).click();
     await page.getByRole("menuitem", { name: "Log Out" }).click();
-    await expect(page).toHaveURL(/\/sign-in$/);
+    await expect(page).toHaveURL(/\/$/);
 
     await signInThroughThePage(page, email, "a long enough password");
 
@@ -202,7 +202,7 @@ test.describe("moving between the two forms and out of the app", () => {
     await expect(page).toHaveURL(/\/sign-in$/);
   });
 
-  test("logging out ends the session, and the pages that need one send them to sign in", async ({
+  test("logging out ends the session and returns to the front page, and the pages that need one send them to sign in", async ({
     as,
   }) => {
     const page = await as("manager");
@@ -211,7 +211,10 @@ test.describe("moving between the two forms and out of the app", () => {
     await page.getByRole("button", { name: "C", exact: true }).click();
     await page.getByRole("menuitem", { name: "Log Out" }).click();
 
-    await expect(page).toHaveURL(/\/sign-in$/);
+    await expect(page).toHaveURL(/\/$/);
+    await expect(
+      page.getByRole("heading", { name: /browse and build song lists/i }),
+    ).toBeVisible();
     for (const path of ["/dashboard", "/lists", "/songs/new"]) {
       await page.goto(path);
       await expect(page).toHaveURL(/\/sign-in$/);
