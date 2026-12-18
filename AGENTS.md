@@ -100,29 +100,9 @@ understand implementation details when the documentation isn't enough.
 | Better Auth                               | `~/.local/share/vendors/better-auth` |
 | Next.js                                   | `~/.local/share/vendors/next`        |
 
-## Commit messages
+## Shared rules
 
-All commits must follow the [Conventional Commits](https://www.conventionalcommits.org/) convention:
-
-```
-<type>[optional scope]: <description>
-
-[optional body]
-
-[optional footer(s)]
-```
-
-Common `type` values: `feat`, `fix`, `chore`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`.
-
-Use `!` after the type/scope (or a `BREAKING CHANGE:` footer) to indicate a breaking change.
-
-## Branching
-
-Never commit directly to `master`. All changes must go through a pull request from a feature branch.
-
-## Git stash
-
-Any `git stash` operation must include untracked files (i.e. pass `-u`/`--include-untracked`).
+Commit, branching, stacked PR, git stash and reviewer rules: see the Home Repo's [AGENTS.md](../home/AGENTS.md).
 
 ## Exports
 
