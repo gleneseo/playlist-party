@@ -4,7 +4,7 @@ Songs and lists
 
 ## Requirements
 
-- Node.js `>=26 <27`
+- Node.js `>=26.15.1 <27`
 - npm `^12.2.3`
 - A running Docker daemon — required by the integration tests, and therefore by `npm test`, `npm run test:coverage`, and `npm run build`. See [Testing](#testing). Building an app's Docker image (e.g. `npm run docker:build -w @song-lists/cli`) also needs one.
 
