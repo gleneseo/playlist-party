@@ -1,6 +1,6 @@
 {
   "name": "@playlist-party/auth",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "type": "module",
   "exports": {
@@ -15,7 +15,7 @@
     "clean": "rimraf dist"
   },
   "dependencies": {
-    "@playlist-party/db": "0.7.0",
+    "@playlist-party/db": "0.7.1",
     "better-auth": "^1.7.28"
   }
 }

@@ -183,15 +183,6 @@ test.describe("the Lists menu", () => {
 });
 
 test.describe("pages that aren't there", () => {
-  // Asking for a page that doesn't exist sometimes makes React report error
-  // #419 ("the server could not finish this Suspense boundary"): the check
-  // that it's missing runs inside a streamed section, which React then has to
-  // redo in the browser. Nothing shows, and the not-found page still appears,
-  // so the error is allowed here -- and only here.
-  test.use({
-    allowedErrors: [/React error #419|could not finish this Suspense boundary/],
-  });
-
   test("an unknown address shows the not-found page", async ({ as }) => {
     const page = await as("user");
     await page.goto("/no-such-page");
@@ -245,6 +236,33 @@ test.describe("pages that aren't there", () => {
     }) => {
       const page = await as(role);
       await page.goto("/users/2067c2e2-d71f-4d93-98b3-caefeefa81c1");
+
+      await expect(
+        page.getByText("This page could not be found"),
+      ).toBeVisible();
+    });
+  }
+
+  // On a slow device the browser reaches a page's loading section before the
+  // server has finished it, which is when giving up on that section shows up
+  // as an uncaught error (see `MissingPage`).
+  for (const [role, path] of [
+    ["admin", "/admin/lists/999999"],
+    ["admin", "/artist/999999"],
+    ["user", "/admin/lists/new"],
+    ["user", "/users"],
+  ] as const) {
+    test(`${path} shows the ${role} the not-found page on a slow device too`, async ({
+      as,
+    }) => {
+      const page = await as(role);
+      const devtools = await page.context().newCDPSession(page);
+      await devtools.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+      await page.goto(path);
+
+      await expect(
+        page.getByText("This page could not be found"),
+      ).toBeVisible();
     });
   }
 });

@@ -15,7 +15,8 @@ const config = defineConfig({
   workers: 1,
   fullyParallel: false,
   forbidOnly: Boolean(process.env["CI"]),
-  retries: process.env["CI"] ? 1 : 0,
+  // A test that needs a second try is broken, so none gets one.
+  retries: 0,
   timeout: 30_000,
   expect: { timeout: 10_000 },
   reporter: [

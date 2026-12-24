@@ -1,6 +1,6 @@
 {
   "name": "@playlist-party/cli",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "type": "module",
   "bin": {
@@ -16,8 +16,8 @@
   },
   "dependencies": {
     "@effect/platform-node": "^4.1.7",
-    "@playlist-party/db": "0.7.0",
-    "@playlist-party/song-metadata": "0.7.0",
+    "@playlist-party/db": "0.7.1",
+    "@playlist-party/song-metadata": "0.7.1",
     "effect": "^4.1.7"
   },
   "devDependencies": {

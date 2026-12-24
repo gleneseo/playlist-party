@@ -1,12 +1,11 @@
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { AdminOnly } from "@/components/admin-only";
 import { ListForm } from "@/components/lists/list-form";
-import { requireAdmin } from "@/lib/auth/require-admin";
+import { MissingPage } from "@/components/missing-page";
 import { MASTER_LIST_NAME } from "@/lib/lists/list-view";
 import { getListSummary } from "@/lib/queries/lists";
 
 async function EditList({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
   const { id } = await params;
   const listId = Number(id);
   const summary = Number.isInteger(listId)
@@ -14,7 +13,7 @@ async function EditList({ params }: { params: Promise<{ id: string }> }) {
     : null;
 
   if (!summary) {
-    notFound();
+    return <MissingPage />;
   }
 
   return (
@@ -37,7 +36,7 @@ export default function EditListPage({
     <main className="mx-auto w-full max-w-2xl px-4 py-10">
       <Suspense fallback={<p className="text-muted-foreground">Loading…</p>}>
         <div className="rounded-xl bg-card p-6 ring-1 ring-foreground/10">
-          <EditList params={params} />
+          <AdminOnly>{() => <EditList params={params} />}</AdminOnly>
         </div>
       </Suspense>
     </main>

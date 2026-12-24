@@ -184,9 +184,13 @@ How they are written:
 - Use the helpers in `support/` (`as(role)` to be signed in as the seed
   admin, manager, or user; `arrangeSong` and `idOf` for data of your own).
   Each test arranges its own data and doesn't rely on another test's.
-- An uncaught page error or a 5xx response fails a test. Don't silence one
-  for a whole file; where one is truly expected, allow it for those tests
-  only, with a comment saying why.
+- An uncaught page error or a 5xx response fails a test, with no way to allow
+  one, and no test is retried. A test that fails only sometimes has found a
+  real problem: reproduce it (slowing the browser down often does it) and fix
+  the cause.
+- Under a `<Suspense>`, show a missing page with `<MissingPage />`, never
+  `notFound()`, and guard an admin page with `<AdminOnly>`. Calling
+  `notFound()` there raises an uncaught error on some loads.
 - A real gap found by a test is fixed, or marked `test.fixme` with a comment
   saying what is wrong and when to remove the `fixme`. Never delete a test
   to make a run pass.

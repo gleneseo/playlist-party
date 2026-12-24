@@ -1,6 +1,6 @@
 {
   "name": "@playlist-party/web-next",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,9 +16,9 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@playlist-party/auth": "0.7.0",
-    "@playlist-party/db": "0.7.0",
-    "@playlist-party/song-metadata": "0.7.0",
+    "@playlist-party/auth": "0.7.1",
+    "@playlist-party/db": "0.7.1",
+    "@playlist-party/song-metadata": "0.7.1",
     "better-auth": "^1.7.28",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",

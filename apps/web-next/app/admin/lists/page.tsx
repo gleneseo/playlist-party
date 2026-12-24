@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AdminOnly } from "@/components/admin-only";
 import { Button } from "@/components/ui/button";
-import { requireAdmin } from "@/lib/auth/require-admin";
 import { getManagedLists } from "@/lib/queries/lists";
 import { countLabel } from "@/lib/text/count-label";
 
 const metadata: Metadata = { title: "Manage lists" };
 
 async function ManagedLists() {
-  await requireAdmin();
   const lists = await getManagedLists();
 
   return (
@@ -48,7 +47,7 @@ export default function ManageListsPage() {
       <Suspense
         fallback={<p className="mt-6 text-muted-foreground">Loading lists…</p>}
       >
-        <ManagedLists />
+        <AdminOnly>{() => <ManagedLists />}</AdminOnly>
       </Suspense>
     </main>
   );

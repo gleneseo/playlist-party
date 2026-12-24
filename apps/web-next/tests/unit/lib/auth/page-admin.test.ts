@@ -5,46 +5,41 @@ const getAdminUserId = vi.fn();
 const redirect = vi.fn((path: string) => {
   throw new Error(`redirect:${path}`);
 });
-const notFound = vi.fn(() => {
-  throw new Error("not-found");
-});
 
 vi.mock("@/lib/auth/auth", () => ({ getSession }));
 vi.mock("@/lib/auth/admin", () => ({ getAdminUserId }));
-vi.mock("next/navigation", () => ({ redirect, notFound }));
+vi.mock("next/navigation", () => ({ redirect }));
 
-describe("requireAdmin", () => {
+describe("findPageAdmin", () => {
   beforeEach(() => {
     getSession.mockReset();
     getAdminUserId.mockReset();
     redirect.mockClear();
-    notFound.mockClear();
   });
 
   it("should send a signed-out visitor to sign in", async () => {
     getSession.mockResolvedValue(null);
-    const { requireAdmin } = await import("@/lib/auth/require-admin");
+    const { findPageAdmin } = await import("@/lib/auth/page-admin");
 
-    await expect(requireAdmin()).rejects.toThrow("redirect:/sign-in");
+    await expect(findPageAdmin()).rejects.toThrow("redirect:/sign-in");
     expect(getAdminUserId).not.toHaveBeenCalled();
   });
 
-  it("should answer a signed-in non-admin with a 404", async () => {
+  it("should return null for a signed-in non-admin", async () => {
     getSession.mockResolvedValue({ user: { id: "u1" } });
     getAdminUserId.mockResolvedValue(null);
-    const { requireAdmin } = await import("@/lib/auth/require-admin");
+    const { findPageAdmin } = await import("@/lib/auth/page-admin");
 
-    await expect(requireAdmin()).rejects.toThrow("not-found");
+    expect(await findPageAdmin()).toBeNull();
     expect(redirect).not.toHaveBeenCalled();
   });
 
   it("should return the admin's ID", async () => {
     getSession.mockResolvedValue({ user: { id: "u1" } });
     getAdminUserId.mockResolvedValue("u1");
-    const { requireAdmin } = await import("@/lib/auth/require-admin");
+    const { findPageAdmin } = await import("@/lib/auth/page-admin");
 
-    expect(await requireAdmin()).toBe("u1");
+    expect(await findPageAdmin()).toBe("u1");
     expect(redirect).not.toHaveBeenCalled();
-    expect(notFound).not.toHaveBeenCalled();
   });
 });
