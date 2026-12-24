@@ -39,7 +39,7 @@ describe("adding a note to a song, from the action down to the database", () => 
   const newSong = async (title: string, bio: string | null = null) =>
     (
       await pool.query<{ id: number }>(
-        "insert into song_lists.songs (title, artist_id, bio, created_by, updated_by) values ($1, $2, $3, $4, $4) returning id",
+        "insert into playlist_party.songs (title, artist_id, bio, created_by, updated_by) values ($1, $2, $3, $4, $4) returning id",
         [title, artist, bio, al],
       )
     ).rows[0]?.id as number;
@@ -47,7 +47,7 @@ describe("adding a note to a song, from the action down to the database", () => 
   const notesOf = async (id: number) =>
     (
       await pool.query<{ body: string; created_by: string }>(
-        "select body, created_by from song_lists.song_notes where song_id = $1 order by id",
+        "select body, created_by from playlist_party.song_notes where song_id = $1 order by id",
         [id],
       )
     ).rows;
@@ -55,7 +55,7 @@ describe("adding a note to a song, from the action down to the database", () => 
   const bioOf = async (id: number) =>
     (
       await pool.query<{ bio: string | null }>(
-        "select bio from song_lists.songs where id = $1",
+        "select bio from playlist_party.songs where id = $1",
         [id],
       )
     ).rows[0]?.bio;
@@ -125,7 +125,7 @@ describe("adding a note to a song, from the action down to the database", () => 
     const song = await newSong("Zz Demoted Song");
 
     await pool.query(
-      "update song_lists.users set role = 'user' where id = $1",
+      "update playlist_party.users set role = 'user' where id = $1",
       [cliff],
     );
 
@@ -135,7 +135,7 @@ describe("adding a note to a song, from the action down to the database", () => 
       ).toMatchObject({ status: "error" });
     } finally {
       await pool.query(
-        "update song_lists.users set role = 'manager' where id = $1",
+        "update playlist_party.users set role = 'manager' where id = $1",
         [cliff],
       );
     }

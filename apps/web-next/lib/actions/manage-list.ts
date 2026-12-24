@@ -1,7 +1,7 @@
 "use server";
 
 import { and, eq, ne, sql } from "drizzle-orm";
-import { schema } from "@song-lists/db";
+import { schema } from "@playlist-party/db";
 import { getAdminUserId } from "@/lib/auth/admin";
 import { MASTER_LIST_NAME } from "@/lib/lists/list-view";
 import { validateList, type ListInput } from "@/lib/lists/validate-list";

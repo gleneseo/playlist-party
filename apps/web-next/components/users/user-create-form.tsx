@@ -2,7 +2,7 @@
 
 import { useState, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
-import { USER_ROLE } from "@song-lists/db/user-role";
+import { USER_ROLE } from "@playlist-party/db/user-role";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

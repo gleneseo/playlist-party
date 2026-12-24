@@ -25,11 +25,11 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31 * 24 * 60 * 60,
   },
   transpilePackages: [
-    "@song-lists/db",
-    "@song-lists/auth",
-    "@song-lists/song-metadata",
+    "@playlist-party/db",
+    "@playlist-party/auth",
+    "@playlist-party/song-metadata",
   ],
-  // @song-lists/* packages are consumed as raw TypeScript (their `exports`
+  // @playlist-party/* packages are consumed as raw TypeScript (their `exports`
   // point at src/index.ts) and, like the rest of the monorepo, write
   // relative imports with an explicit ".js" extension resolving to a
   // sibling ".ts" file -- required for plain tsc/tsx/Node ESM, but neither

@@ -15,7 +15,7 @@ import { runMigrations } from "./migrate.js";
  * idempotently.
  */
 async function resetDatabase(db: Database): Promise<void> {
-  await db.execute("DROP SCHEMA IF EXISTS song_lists CASCADE");
+  await db.execute("DROP SCHEMA IF EXISTS playlist_party CASCADE");
   await db.execute("DROP SCHEMA IF EXISTS drizzle CASCADE");
   await runMigrations(db);
 }

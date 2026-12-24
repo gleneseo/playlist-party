@@ -1,4 +1,4 @@
-import { USER_ROLE } from "@song-lists/db/user-role";
+import { USER_ROLE } from "@playlist-party/db/user-role";
 import { notFound, redirect } from "next/navigation";
 import { SongDetailsPanel } from "@/components/songs/song-details-panel";
 import { getSession } from "@/lib/auth/auth";

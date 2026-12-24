@@ -36,12 +36,12 @@ describe("an admin editing the catalog, from the action down to the database", (
     judd = await userId(pool, "Judd");
     [listA, listB] = (
       await pool.query<{ id: number }>(
-        "select id from song_lists.lists order by id limit 2",
+        "select id from playlist_party.lists order by id limit 2",
       )
     ).rows.map((row) => row.id) as [number, number];
     [filmType, tvType] = (
       await pool.query<{ id: number }>(
-        "select id from song_lists.production_types where name in ('Film', 'Television') order by name",
+        "select id from playlist_party.production_types where name in ('Film', 'Television') order by name",
       )
     ).rows.map((row) => row.id) as [number, number];
   });
@@ -59,7 +59,7 @@ describe("an admin editing the catalog, from the action down to the database", (
   const insertArtist = async (name: string) =>
     (
       await one<{ id: number }>(
-        "insert into song_lists.artists (name, created_by, updated_by) values ($1, $2, $2) returning id",
+        "insert into playlist_party.artists (name, created_by, updated_by) values ($1, $2, $2) returning id",
         [name, al],
       )
     ).id;
@@ -67,7 +67,7 @@ describe("an admin editing the catalog, from the action down to the database", (
   const insertSong = async (title: string, artist: number, bio?: string) =>
     (
       await one<{ id: number }>(
-        "insert into song_lists.songs (title, artist_id, bio, created_by, updated_by) values ($1, $2, $3, $4, $4) returning id",
+        "insert into playlist_party.songs (title, artist_id, bio, created_by, updated_by) values ($1, $2, $3, $4, $4) returning id",
         [title, artist, bio ?? null, al],
       )
     ).id;
@@ -75,7 +75,7 @@ describe("an admin editing the catalog, from the action down to the database", (
   const insertNote = async (song: number, body: string) =>
     (
       await one<{ id: number }>(
-        "insert into song_lists.song_notes (song_id, body, created_by, updated_by) values ($1, $2, $3, $3) returning id",
+        "insert into playlist_party.song_notes (song_id, body, created_by, updated_by) values ($1, $2, $3, $3) returning id",
         [song, body, al],
       )
     ).id;
@@ -83,7 +83,7 @@ describe("an admin editing the catalog, from the action down to the database", (
   const notesOf = async (song: number) =>
     (
       await all(
-        "select body from song_lists.song_notes where song_id = $1 order by id",
+        "select body from playlist_party.song_notes where song_id = $1 order by id",
         [song],
       )
     ).map((row) => row.body);
@@ -91,7 +91,7 @@ describe("an admin editing the catalog, from the action down to the database", (
   const insertProduction = async (name: string, year: number, type: number) =>
     (
       await one<{ id: number }>(
-        "insert into song_lists.productions (name, release_year, type_id, created_by, updated_by) values ($1, $2, $3, $4, $4) returning id",
+        "insert into playlist_party.productions (name, release_year, type_id, created_by, updated_by) values ($1, $2, $3, $4, $4) returning id",
         [name, year, type, al],
       )
     ).id;
@@ -99,7 +99,7 @@ describe("an admin editing the catalog, from the action down to the database", (
   const linkIds = async (table: string, songId: number) =>
     (
       await all(
-        `select id from song_lists.${table} where song_id = $1 order by id`,
+        `select id from playlist_party.${table} where song_id = $1 order by id`,
         [songId],
       )
     ).map((row) => row.id as number);
@@ -151,16 +151,18 @@ describe("an admin editing the catalog, from the action down to the database", (
       expect(productionResult).toMatchObject({ status: "error" });
       expect(loaded).toMatchObject({ status: "error" });
       expect(
-        await one("select title from song_lists.songs where id = $1", [song]),
+        await one("select title from playlist_party.songs where id = $1", [
+          song,
+        ]),
       ).toEqual({ title: "Zz Guarded Song" });
       expect(
-        await one("select name from song_lists.artists where id = $1", [
+        await one("select name from playlist_party.artists where id = $1", [
           artist,
         ]),
       ).toEqual({ name: "Zz Guarded Artist" });
       expect(
         await one(
-          "select name, release_year from song_lists.productions where id = $1",
+          "select name, release_year from playlist_party.productions where id = $1",
           [production],
         ),
       ).toEqual({ name: "Zz Guarded Film", release_year: 1990 });
@@ -171,7 +173,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       const artist = await insertArtist("Zz Role Artist");
 
       await pool.query(
-        "update song_lists.users set role = 'admin' where id = $1",
+        "update playlist_party.users set role = 'admin' where id = $1",
         [judd],
       );
       expect(
@@ -182,7 +184,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       ).toEqual({ status: "updated" });
 
       await pool.query(
-        "update song_lists.users set role = 'user' where id = $1",
+        "update playlist_party.users set role = 'user' where id = $1",
         [judd],
       );
       expect(
@@ -192,7 +194,7 @@ describe("an admin editing the catalog, from the action down to the database", (
         }),
       ).toMatchObject({ status: "error" });
       expect(
-        await one("select name from song_lists.artists where id = $1", [
+        await one("select name from playlist_party.artists where id = $1", [
           artist,
         ]),
       ).toEqual({ name: "Zz Role Artist Two" });
@@ -271,23 +273,23 @@ describe("an admin editing the catalog, from the action down to the database", (
       );
 
       await pool.query(
-        "insert into song_lists.song_featured_artists (song_id, artist_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.song_featured_artists (song_id, artist_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [song, featuredOld, al],
       );
       await pool.query(
-        "insert into song_lists.song_productions (song_id, production_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.song_productions (song_id, production_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [song, productionOld, al],
       );
       await pool.query(
-        "insert into song_lists.song_covers (song_id, original_song_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.song_covers (song_id, original_song_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [song, original, al],
       );
       await pool.query(
-        "insert into song_lists.list_songs (list_id, song_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.list_songs (list_id, song_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [listA, song, al],
       );
       await pool.query(
-        "insert into song_lists.song_advocates (song_id, user_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.song_advocates (song_id, user_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [song, cliff, al],
       );
 
@@ -314,8 +316,8 @@ describe("an admin editing the catalog, from the action down to the database", (
         artist: string;
         updated_by: string;
       }>(
-        `select s.title, s.bio, a.name artist, s.updated_by from song_lists.songs s
-         join song_lists.artists a on a.id = s.artist_id where s.id = $1`,
+        `select s.title, s.bio, a.name artist, s.updated_by from playlist_party.songs s
+         join playlist_party.artists a on a.id = s.artist_id where s.id = $1`,
         [song],
       );
       expect(row.title).toBe("Zz Renamed Song");
@@ -327,7 +329,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       expect(
         (
           await all(
-            "select artist_id from song_lists.song_featured_artists where song_id = $1",
+            "select artist_id from playlist_party.song_featured_artists where song_id = $1",
             [song],
           )
         ).map((r) => r.artist_id),
@@ -335,7 +337,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       expect(
         (
           await all(
-            "select production_id from song_lists.song_productions where song_id = $1",
+            "select production_id from playlist_party.song_productions where song_id = $1",
             [song],
           )
         ).map((r) => r.production_id),
@@ -344,7 +346,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       expect(
         (
           await all(
-            "select list_id from song_lists.list_songs where song_id = $1",
+            "select list_id from playlist_party.list_songs where song_id = $1",
             [song],
           )
         ).map((r) => r.list_id),
@@ -352,7 +354,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       expect(
         (
           await all(
-            "select user_id from song_lists.song_advocates where song_id = $1",
+            "select user_id from playlist_party.song_advocates where song_id = $1",
             [song],
           )
         ).map((r) => r.user_id),
@@ -365,11 +367,11 @@ describe("an admin editing the catalog, from the action down to the database", (
       const song = await insertSong("Zz Keep Me", artist);
       const production = await insertProduction("Zz Keep Film", 1982, filmType);
       await pool.query(
-        "insert into song_lists.song_productions (song_id, production_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.song_productions (song_id, production_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [song, production, al],
       );
       await pool.query(
-        "insert into song_lists.list_songs (list_id, song_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.list_songs (list_id, song_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [listA, song, al],
       );
       const productionLinks = await linkIds("song_productions", song);
@@ -403,7 +405,9 @@ describe("an admin editing the catalog, from the action down to the database", (
         existing: { title: "Zz Twin One", artistName: "Zz Twin Artist" },
       });
       expect(
-        await one("select title from song_lists.songs where id = $1", [song]),
+        await one("select title from playlist_party.songs where id = $1", [
+          song,
+        ]),
       ).toEqual({ title: "Zz Twin Two" });
     });
 
@@ -432,7 +436,7 @@ describe("an admin editing the catalog, from the action down to the database", (
         bio: "Changed bio",
         removeNoteIds: [
           await one<{ id: number }>(
-            "select id from song_lists.song_notes where song_id = $1",
+            "select id from playlist_party.song_notes where song_id = $1",
             [song],
           ).then((r) => r.id),
         ],
@@ -446,14 +450,14 @@ describe("an admin editing the catalog, from the action down to the database", (
         message: "A song can't be a cover of itself.",
       });
       expect(
-        await one("select title, bio from song_lists.songs where id = $1", [
+        await one("select title, bio from playlist_party.songs where id = $1", [
           song,
         ]),
       ).toEqual({ title: "Zz Atomic Song", bio: "Untouched bio" });
       expect(await notesOf(song)).toEqual(["Untouched note"]);
       expect(
         await one(
-          "select count(*)::int n from song_lists.artists where name = 'Zz Atomic New Artist'",
+          "select count(*)::int n from playlist_party.artists where name = 'Zz Atomic New Artist'",
         ),
       ).toEqual({ n: 0 });
     });
@@ -562,7 +566,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       });
 
       expect(
-        await one("select bio from song_lists.songs where id = $1", [song]),
+        await one("select bio from playlist_party.songs where id = $1", [song]),
       ).toEqual({ bio: null });
     });
   });
@@ -602,7 +606,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       expect(
         (
           await all(
-            "select artist_id from song_lists.song_featured_artists where song_id = $1",
+            "select artist_id from playlist_party.song_featured_artists where song_id = $1",
             [song],
           )
         ).map((row) => row.artist_id),
@@ -627,7 +631,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       expect(
         (
           await all(
-            "select original_song_id from song_lists.song_covers where song_id = $1",
+            "select original_song_id from playlist_party.song_covers where song_id = $1",
             [song],
           )
         ).map((row) => row.original_song_id),
@@ -646,9 +650,9 @@ describe("an admin editing the catalog, from the action down to the database", (
       ).toEqual({ status: "updated" });
 
       const covers = await all(
-        `select o.title, a.name artist from song_lists.song_covers c
-         join song_lists.songs o on o.id = c.original_song_id
-         join song_lists.artists a on a.id = o.artist_id
+        `select o.title, a.name artist from playlist_party.song_covers c
+         join playlist_party.songs o on o.id = c.original_song_id
+         join playlist_party.artists a on a.id = o.artist_id
          where c.song_id = $1 order by o.title`,
         [song],
       );
@@ -676,7 +680,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       ).toEqual({ status: "updated" });
       expect(
         await one(
-          "select name, updated_by from song_lists.artists where id = $1",
+          "select name, updated_by from playlist_party.artists where id = $1",
           [artist],
         ),
       ).toEqual({ name: "Zz New Name", updated_by: al });
@@ -729,7 +733,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       ).toEqual({ status: "updated" });
       expect(
         await one(
-          "select name, release_year, type_id, updated_by from song_lists.productions where id = $1",
+          "select name, release_year, type_id, updated_by from playlist_party.productions where id = $1",
           [production],
         ),
       ).toEqual({
@@ -833,7 +837,7 @@ describe("an admin editing the catalog, from the action down to the database", (
       );
       await insertNote(song, "Going, going.");
       await pool.query(
-        `insert into song_lists.song_metadata
+        `insert into playlist_party.song_metadata
            (song_id, status, details_matched_by, artwork_matched_by, fetched_at, created_by, updated_by)
          values ($1, 'matched', 'manual', 'manual', now(), $2, $2)`,
         [song, al],
@@ -847,7 +851,7 @@ describe("an admin editing the catalog, from the action down to the database", (
         ["song_covers", "song_id, original_song_id", [cover, song]],
       ] as const) {
         await pool.query(
-          `insert into song_lists.${table} (${columns}, created_by, updated_by) values ($1, $2, $3, $3)`,
+          `insert into playlist_party.${table} (${columns}, created_by, updated_by) values ($1, $2, $3, $3)`,
           [...values, al],
         );
       }
@@ -867,7 +871,7 @@ describe("an admin editing the catalog, from the action down to the database", (
         "song_covers where song_id = $1 or original_song_id",
       ]) {
         expect(
-          await countOf(`select count(*) n from song_lists.${table} = $1`, [
+          await countOf(`select count(*) n from playlist_party.${table} = $1`, [
             song,
           ]),
           table,
@@ -875,19 +879,19 @@ describe("an admin editing the catalog, from the action down to the database", (
       }
       expect(
         await countOf(
-          "select count(*) n from song_lists.songs where id = any($1)",
+          "select count(*) n from playlist_party.songs where id = any($1)",
           [[original, cover]],
         ),
       ).toBe(2);
       expect(
         await countOf(
-          "select count(*) n from song_lists.artists where id = any($1)",
+          "select count(*) n from playlist_party.artists where id = any($1)",
           [[artist, guest]],
         ),
       ).toBe(2);
       expect(
         await countOf(
-          "select count(*) n from song_lists.productions where id = $1",
+          "select count(*) n from playlist_party.productions where id = $1",
           [production],
         ),
       ).toBe(1);
@@ -928,19 +932,19 @@ describe("an admin editing the catalog, from the action down to the database", (
         );
         expect(
           await countOf(
-            "select count(*) n from song_lists.songs where id = $1",
+            "select count(*) n from playlist_party.songs where id = $1",
             [song],
           ),
         ).toBe(1);
         expect(
           await countOf(
-            "select count(*) n from song_lists.artists where id = $1",
+            "select count(*) n from playlist_party.artists where id = $1",
             [artist],
           ),
         ).toBe(1);
         expect(
           await countOf(
-            "select count(*) n from song_lists.productions where id = $1",
+            "select count(*) n from playlist_party.productions where id = $1",
             [production],
           ),
         ).toBe(1);
@@ -950,8 +954,11 @@ describe("an admin editing the catalog, from the action down to the database", (
 
   describe("deleting an artist", () => {
     const exists = async (artist: number) =>
-      (await all("select 1 from song_lists.artists where id = $1", [artist]))
-        .length === 1;
+      (
+        await all("select 1 from playlist_party.artists where id = $1", [
+          artist,
+        ])
+      ).length === 1;
 
     it("should refuse while the artist still has songs of their own", async () => {
       session.userId = al;
@@ -975,7 +982,7 @@ describe("an admin editing the catalog, from the action down to the database", (
         await insertArtist("Zz Host"),
       );
       await pool.query(
-        "insert into song_lists.song_featured_artists (song_id, artist_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.song_featured_artists (song_id, artist_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [song, artist, al],
       );
 
@@ -1012,7 +1019,7 @@ describe("an admin editing the catalog, from the action down to the database", (
   describe("deleting a production", () => {
     const exists = async (production: number) =>
       (
-        await all("select 1 from song_lists.productions where id = $1", [
+        await all("select 1 from playlist_party.productions where id = $1", [
           production,
         ])
       ).length === 1;
@@ -1025,7 +1032,7 @@ describe("an admin editing the catalog, from the action down to the database", (
         await insertArtist("Zz Film Band"),
       );
       await pool.query(
-        "insert into song_lists.song_productions (song_id, production_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.song_productions (song_id, production_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [song, production, al],
       );
 

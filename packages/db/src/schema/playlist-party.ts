@@ -15,7 +15,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { USER_ROLE } from "../user-role.js";
 
-const songListsSchema = pgSchema("song_lists");
+const playlistPartySchema = pgSchema("playlist_party");
 
 const timestampColumns = {
   createdAt: timestamp().defaultNow().notNull(),
@@ -51,7 +51,7 @@ function auditColumns() {
   };
 }
 
-const users = songListsSchema.table("users", {
+const users = playlistPartySchema.table("users", {
   id: uuidV7().primaryKey(),
   email: text().notNull().unique(),
   emailVerified: boolean().notNull().default(false),
@@ -136,7 +136,7 @@ const usersRelations = relations(users, ({ one, many }) => ({
   }),
 }));
 
-const artists = songListsSchema.table("artists", {
+const artists = playlistPartySchema.table("artists", {
   id: serial().primaryKey(),
   resource_id: uuidV7().notNull().unique(),
   name: text().notNull(),
@@ -158,7 +158,7 @@ const artistsRelations = relations(artists, ({ one, many }) => ({
   }),
 }));
 
-const songs = songListsSchema.table("songs", {
+const songs = playlistPartySchema.table("songs", {
   id: serial().primaryKey(),
   resource_id: uuidV7().notNull().unique(),
   title: text().notNull(),
@@ -200,7 +200,7 @@ const songsRelations = relations(songs, ({ one, many }) => ({
  * note needs no signature in its text. Notes show oldest first (by `id`, which
  * the migration that moved them out of `songs.bio` kept in their old order).
  */
-const songNotes = songListsSchema.table(
+const songNotes = playlistPartySchema.table(
   "song_notes",
   {
     id: serial().primaryKey(),
@@ -237,7 +237,7 @@ const songNotesRelations = relations(songNotes, ({ one }) => ({
  * a machine fetched, and a song may have no row here at all (not looked up
  * yet).
  */
-const songMetadata = songListsSchema.table("song_metadata", {
+const songMetadata = playlistPartySchema.table("song_metadata", {
   id: serial().primaryKey(),
   resource_id: uuidV7().notNull().unique(),
   songId: integer()
@@ -304,7 +304,7 @@ const tsvector = customType<{ data: string }>({
  * queries to join against. Productions are left out on purpose: only some
  * lists show them, so they're matched separately.
  */
-const songSearch = songListsSchema.table(
+const songSearch = playlistPartySchema.table(
   "song_search",
   {
     songId: integer()
@@ -315,7 +315,7 @@ const songSearch = songListsSchema.table(
   (table) => [index("song_search_document_idx").using("gin", table.document)],
 );
 
-const songFeaturedArtists = songListsSchema.table(
+const songFeaturedArtists = playlistPartySchema.table(
   "song_featured_artists",
   {
     id: serial().primaryKey(),
@@ -360,7 +360,7 @@ const songFeaturedArtistsRelations = relations(
   }),
 );
 
-const songCovers = songListsSchema.table(
+const songCovers = playlistPartySchema.table(
   "song_covers",
   {
     id: serial().primaryKey(),
@@ -404,7 +404,7 @@ const songCoversRelations = relations(songCovers, ({ one }) => ({
   }),
 }));
 
-const songProductions = songListsSchema.table(
+const songProductions = playlistPartySchema.table(
   "song_productions",
   {
     id: serial().primaryKey(),
@@ -446,7 +446,7 @@ const songProductionsRelations = relations(songProductions, ({ one }) => ({
   }),
 }));
 
-const songAdvocates = songListsSchema.table(
+const songAdvocates = playlistPartySchema.table(
   "song_advocates",
   {
     id: serial().primaryKey(),
@@ -489,7 +489,7 @@ const songAdvocatesRelations = relations(songAdvocates, ({ one }) => ({
   }),
 }));
 
-const lists = songListsSchema.table("lists", {
+const lists = playlistPartySchema.table("lists", {
   id: serial().primaryKey(),
   resource_id: uuidV7().notNull().unique(),
   name: text().notNull(),
@@ -523,7 +523,7 @@ const listsRelations = relations(lists, ({ one, many }) => ({
  * id is a unique, insertion-ordered tiebreaker, so ties never make the
  * order ambiguous.
  */
-const listSongs = songListsSchema.table("list_songs", {
+const listSongs = playlistPartySchema.table("list_songs", {
   id: serial().primaryKey(),
   resource_id: uuidV7().notNull().unique(),
   listId: integer()
@@ -556,7 +556,7 @@ const listSongsRelations = relations(listSongs, ({ one }) => ({
   }),
 }));
 
-const productionTypes = songListsSchema.table("production_types", {
+const productionTypes = playlistPartySchema.table("production_types", {
   id: serial().primaryKey(),
   resource_id: uuidV7().notNull().unique(),
   name: text().notNull(),
@@ -580,7 +580,7 @@ const productionTypesRelations = relations(
   }),
 );
 
-const productions = songListsSchema.table("productions", {
+const productions = playlistPartySchema.table("productions", {
   id: serial().primaryKey(),
   resource_id: uuidV7().notNull().unique(),
   name: text().notNull(),
@@ -616,7 +616,7 @@ const productionsRelations = relations(productions, ({ one, many }) => ({
  * to false so Better Auth defers to the database default instead of
  * generating its own ID.
  */
-const sessions = songListsSchema.table(
+const sessions = playlistPartySchema.table(
   "sessions",
   {
     id: uuidV7().primaryKey(),
@@ -639,7 +639,7 @@ const sessionsRelations = relations(sessions, ({ one }) => ({
   }),
 }));
 
-const accounts = songListsSchema.table(
+const accounts = playlistPartySchema.table(
   "accounts",
   {
     id: uuidV7().primaryKey(),
@@ -667,7 +667,7 @@ const accountsRelations = relations(accounts, ({ one }) => ({
   }),
 }));
 
-const verifications = songListsSchema.table(
+const verifications = playlistPartySchema.table(
   "verifications",
   {
     id: uuidV7().primaryKey(),
@@ -684,7 +684,7 @@ const verifications = songListsSchema.table(
  * and a path). Kept here rather than in server memory so the limit holds
  * across serverless instances and restarts.
  */
-const rateLimits = songListsSchema.table("rate_limits", {
+const rateLimits = playlistPartySchema.table("rate_limits", {
   id: uuidV7().primaryKey(),
   key: text().notNull().unique(),
   count: integer().notNull(),
@@ -697,7 +697,7 @@ const rateLimits = songListsSchema.table("rate_limits", {
  * Recent rows stop further tries; they are cleared on a right password and
  * go when the user does.
  */
-const passwordGuesses = songListsSchema.table(
+const passwordGuesses = playlistPartySchema.table(
   "password_guesses",
   {
     id: uuidV7().primaryKey(),
@@ -710,7 +710,7 @@ const passwordGuesses = songListsSchema.table(
 );
 
 export {
-  songListsSchema,
+  playlistPartySchema,
   actorColumns,
   auditColumns,
   timestampColumns,

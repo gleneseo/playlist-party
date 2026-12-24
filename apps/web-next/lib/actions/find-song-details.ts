@@ -1,6 +1,6 @@
 "use server";
 
-import { SONG_METADATA_STATUS } from "@song-lists/db";
+import { SONG_METADATA_STATUS } from "@playlist-party/db";
 import { getSession } from "@/lib/auth/auth";
 import { lookUpSongDetails } from "@/lib/queries/song-metadata";
 import type { SongDetailsInput } from "@/lib/songs/song-details-input";

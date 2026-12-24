@@ -1,4 +1,4 @@
-import { type Database, schema } from "@song-lists/db";
+import { type Database, schema } from "@playlist-party/db";
 import { asc, eq } from "drizzle-orm";
 
 /** One song and what is known about it from lookups; the details are `null` if it was never looked up or nothing was found. */

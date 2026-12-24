@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
-import { createDb } from "@song-lists/db";
-import { loadNearestEnv } from "@song-lists/db/load-env";
+import { createDb } from "@playlist-party/db";
+import { loadNearestEnv } from "@playlist-party/db/load-env";
 import {
   type BackfillSummary,
   backfillSongMetadata,
@@ -8,7 +8,7 @@ import {
   findSongsToBackfill,
   listSongMetadataReport,
   SONG_LOOKUP_MIN_INTERVAL_MS,
-} from "@song-lists/song-metadata";
+} from "@playlist-party/song-metadata";
 import {
   formatPlan,
   formatProgress,

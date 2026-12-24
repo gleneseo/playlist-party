@@ -1,4 +1,4 @@
-import { SONG_METADATA_SOURCE } from "@song-lists/db/song-metadata";
+import { SONG_METADATA_SOURCE } from "@playlist-party/db/song-metadata";
 
 /**
  * Who to thank for a song's album details, given where they came from; nobody

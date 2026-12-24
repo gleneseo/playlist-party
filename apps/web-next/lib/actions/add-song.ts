@@ -1,6 +1,6 @@
 "use server";
 
-import { schema } from "@song-lists/db";
+import { schema } from "@playlist-party/db";
 import { getSession } from "@/lib/auth/auth";
 import { db } from "@/lib/queries/client";
 import { saveSongDetails } from "@/lib/queries/song-metadata";

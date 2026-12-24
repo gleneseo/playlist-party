@@ -1,4 +1,4 @@
-import { SONG_METADATA_STATUS } from "@song-lists/db";
+import { SONG_METADATA_STATUS } from "@playlist-party/db";
 import type { Song } from "@/lib/queries/songs";
 
 /** The address of a song's cover art, or `null` when the lookup found none. */

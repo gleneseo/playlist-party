@@ -39,7 +39,7 @@ describe("a person changing their own email and password, through the real Bette
       body: { name, email, password },
     });
     const { rows } = await pool.query<{ id: string }>(
-      "select id from song_lists.sessions where user_id = $1",
+      "select id from playlist_party.sessions where user_id = $1",
       [user.id],
     );
     session.userId = user.id;
@@ -51,7 +51,7 @@ describe("a person changing their own email and password, through the real Bette
   const emailOf = async (id: string) =>
     (
       await pool.query<{ email: string }>(
-        "select email from song_lists.users where id = $1",
+        "select email from playlist_party.users where id = $1",
         [id],
       )
     ).rows[0]?.email;
@@ -59,7 +59,7 @@ describe("a person changing their own email and password, through the real Bette
   const sessionIds = async (id: string) =>
     (
       await pool.query<{ id: string }>(
-        "select id from song_lists.sessions where user_id = $1",
+        "select id from playlist_party.sessions where user_id = $1",
         [id],
       )
     ).rows.map((row) => row.id);
@@ -164,7 +164,7 @@ describe("a person changing their own email and password, through the real Bette
       expect(
         (
           await pool.query<{ updated_by: string }>(
-            "select updated_by from song_lists.users where id = $1",
+            "select updated_by from playlist_party.users where id = $1",
             [id],
           )
         ).rows[0]?.updated_by,
@@ -378,7 +378,7 @@ describe("a person changing their own email and password, through the real Bette
 
     it("should refuse someone who has no password at all", async () => {
       const { rows } = await pool.query<{ id: string }>(
-        "insert into song_lists.users (name, email, created_by, updated_by) values ('Zz Passwordless', 'zz.passwordless@example.com', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000') returning id",
+        "insert into playlist_party.users (name, email, created_by, updated_by) values ('Zz Passwordless', 'zz.passwordless@example.com', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000') returning id",
       );
       session.userId = rows[0]?.id ?? null;
       session.sessionId = "";

@@ -23,7 +23,7 @@ async function openAppDatabase(): Promise<{ pool: Pool }> {
   );
   // The app caches its client on `global` across hot reloads; don't let a
   // previous file's client, pointed at another database, be picked up.
-  Reflect.deleteProperty(globalThis, "songListsDb");
+  Reflect.deleteProperty(globalThis, "playlistPartyDb");
 
   return { pool: new Pool({ connectionString: connectionUri }) };
 }
@@ -31,7 +31,7 @@ async function openAppDatabase(): Promise<{ pool: Pool }> {
 /** A user's ID, by display name. */
 async function userId(pool: Pool, name: string): Promise<string> {
   const { rows } = await pool.query<{ id: string }>(
-    "select id from song_lists.users where name = $1",
+    "select id from playlist_party.users where name = $1",
     [name],
   );
   const [row] = rows;
@@ -64,8 +64,8 @@ async function onlyId(
 function songId(pool: Pool, title: string, artist: string): Promise<number> {
   return onlyId(
     pool,
-    `select s.id from song_lists.songs s
-     join song_lists.artists a on a.id = s.artist_id
+    `select s.id from playlist_party.songs s
+     join playlist_party.artists a on a.id = s.artist_id
      where s.title = $1 and a.name = $2`,
     [title, artist],
   );
@@ -73,7 +73,7 @@ function songId(pool: Pool, title: string, artist: string): Promise<number> {
 
 /** An artist's ID, by name. */
 function artistId(pool: Pool, name: string): Promise<number> {
-  return onlyId(pool, "select id from song_lists.artists where name = $1", [
+  return onlyId(pool, "select id from playlist_party.artists where name = $1", [
     name,
   ]);
 }
@@ -86,7 +86,7 @@ function productionId(
 ): Promise<number> {
   return onlyId(
     pool,
-    "select id from song_lists.productions where name = $1 and release_year = $2",
+    "select id from playlist_party.productions where name = $1 and release_year = $2",
     [name, releaseYear],
   );
 }

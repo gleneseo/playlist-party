@@ -1,6 +1,6 @@
 -- Seed song advocates
 --
--- Sample data for the song-lists demo: each song's advocates, the people who
+-- Sample data for the playlist-party demo: each song's advocates, the people who
 -- put it forward. Rows resolve their foreign keys through resource_id, so the
 -- serial IDs are free to differ.
 --
@@ -8,7 +8,7 @@
 -- sit on no list are intentional and have none.
 
 
-INSERT INTO "song_lists"."song_advocates" ("resource_id", "user_id", "created_at", "updated_at", "created_by", "updated_by", "song_id")
+INSERT INTO "playlist_party"."song_advocates" ("resource_id", "user_id", "created_at", "updated_at", "created_by", "updated_by", "song_id")
 SELECT v.resource_id::uuid, v.user_id::uuid, v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid, r0.id
 FROM (VALUES
 	(0, 'fda273b3-1094-4bd4-b0a5-7c73c7a290bc', '2067c2e2-d71f-4d93-98b3-caefeefa81c1', '2020-08-19', '2020-08-19', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '8939301d-51de-42b1-a6de-d3d1d4b8fb81'),
@@ -5647,5 +5647,5 @@ FROM (VALUES
 	(5697, '01a1539e-1247-7337-ac52-9261ab4f1797', '2067c2e2-d71f-4d93-98b3-caefeefa81c1', '2021-02-02', '2021-02-02', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '7c46dd5e-d290-47bb-8adc-1cb04f6da004'),
 	(5698, 'a152d260-b937-4046-a807-e7ba65501800', '8302ae75-1d73-40f2-9aba-817bf75eda25', '2024-03-28', '2024-03-28', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '967ca1f1-7beb-4abe-83c1-faa1917751d9')
 ) AS v(ord, resource_id, user_id, created_at, updated_at, created_by, updated_by, song)
-JOIN "song_lists"."songs" r0 ON r0."resource_id" = v.song::uuid
+JOIN "playlist_party"."songs" r0 ON r0."resource_id" = v.song::uuid
 ORDER BY v.ord;

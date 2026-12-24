@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { schema } from "@song-lists/db";
+import { schema } from "@playlist-party/db";
 import { toSongDetails, type SongDetails } from "@/lib/songs/song-details";
 import { db } from "./client";
 

@@ -1,7 +1,7 @@
 "use server";
 
 import { and, eq, inArray, or } from "drizzle-orm";
-import { schema } from "@song-lists/db";
+import { schema } from "@playlist-party/db";
 import type { DeleteResult } from "@/lib/actions/delete-result";
 import { getAdminUserId } from "@/lib/auth/admin";
 import { db } from "@/lib/queries/client";

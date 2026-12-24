@@ -32,7 +32,7 @@ describe("when the database fails under an action", () => {
     cliff = await userId(pool, "Cliff");
     judd = await userId(pool, "Judd");
     await pool.query(`
-      create function song_lists.refuse_write() returns trigger as $$
+      create function playlist_party.refuse_write() returns trigger as $$
       begin
         raise exception 'refused for the test';
       end;
@@ -47,28 +47,28 @@ describe("when the database fails under an action", () => {
   /** Refuses every update to `table` while `run` is going. */
   const refusingUpdatesTo = async (table: string, run: () => Promise<void>) => {
     await pool.query(
-      `create trigger refuse before update on song_lists.${table}
-       for each row execute function song_lists.refuse_write()`,
+      `create trigger refuse before update on playlist_party.${table}
+       for each row execute function playlist_party.refuse_write()`,
     );
 
     try {
       await run();
     } finally {
-      await pool.query(`drop trigger refuse on song_lists.${table}`);
+      await pool.query(`drop trigger refuse on playlist_party.${table}`);
     }
   };
 
   /** Refuses every insert into `table` while `run` is going. */
   const refusingInsertsTo = async (table: string, run: () => Promise<void>) => {
     await pool.query(
-      `create trigger refuse before insert on song_lists.${table}
-       for each row execute function song_lists.refuse_write()`,
+      `create trigger refuse before insert on playlist_party.${table}
+       for each row execute function playlist_party.refuse_write()`,
     );
 
     try {
       await run();
     } finally {
-      await pool.query(`drop trigger refuse on song_lists.${table}`);
+      await pool.query(`drop trigger refuse on playlist_party.${table}`);
     }
   };
 
@@ -82,7 +82,7 @@ describe("when the database fails under an action", () => {
     const notes = await import("@/lib/actions/add-song-note");
     const song = await songId(pool, "Me And The Devil Blues", "Cowboy Junkies");
     const before = await one(
-      "select count(*)::int n from song_lists.song_notes where song_id = $1",
+      "select count(*)::int n from playlist_party.song_notes where song_id = $1",
       [song],
     );
 
@@ -94,7 +94,7 @@ describe("when the database fails under an action", () => {
 
     expect(
       await one(
-        "select count(*)::int n from song_lists.song_notes where song_id = $1",
+        "select count(*)::int n from playlist_party.song_notes where song_id = $1",
         [song],
       ),
     ).toEqual(before);
@@ -115,7 +115,9 @@ describe("when the database fails under an action", () => {
     });
 
     expect(
-      await one("select name from song_lists.artists where id = $1", [artist]),
+      await one("select name from playlist_party.artists where id = $1", [
+        artist,
+      ]),
     ).toEqual({
       name: "Beck",
     });
@@ -125,7 +127,7 @@ describe("when the database fails under an action", () => {
     session.userId = al;
     const editProduction = await import("@/lib/actions/edit-production");
     const production = await one(
-      "select id, name, release_year, type_id from song_lists.productions where name = 'Heavy Metal'",
+      "select id, name, release_year, type_id from playlist_party.productions where name = 'Heavy Metal'",
     );
 
     await refusingUpdatesTo("productions", async () => {
@@ -141,7 +143,7 @@ describe("when the database fails under an action", () => {
 
     expect(
       await one(
-        "select name, release_year from song_lists.productions where id = $1",
+        "select name, release_year from playlist_party.productions where id = $1",
         [production.id],
       ),
     ).toEqual({ name: production.name, release_year: production.release_year });
@@ -166,7 +168,7 @@ describe("when the database fails under an action", () => {
     });
 
     expect(
-      await one("select name from song_lists.users where id = $1", [judd]),
+      await one("select name from playlist_party.users where id = $1", [judd]),
     ).toEqual({
       name: "Judd",
     });
@@ -183,9 +185,10 @@ describe("when the database fails under an action", () => {
     });
 
     expect(
-      await one("select deactivated_at from song_lists.users where id = $1", [
-        judd,
-      ]),
+      await one(
+        "select deactivated_at from playlist_party.users where id = $1",
+        [judd],
+      ),
     ).toEqual({ deactivated_at: null });
   });
 
@@ -219,12 +222,12 @@ describe("when the database fails under an action", () => {
     session.userId = al;
     const add = await import("@/lib/actions/add-song");
     const count = async () =>
-      Number((await one("select count(*) n from song_lists.artists")).n);
+      Number((await one("select count(*) n from playlist_party.artists")).n);
     const before = await count();
 
     await pool.query(
-      `create trigger refuse before insert on song_lists.songs
-       for each row execute function song_lists.refuse_write()`,
+      `create trigger refuse before insert on playlist_party.songs
+       for each row execute function playlist_party.refuse_write()`,
     );
 
     try {
@@ -240,7 +243,7 @@ describe("when the database fails under an action", () => {
 
       expect(result).toEqual(failed);
     } finally {
-      await pool.query("drop trigger refuse on song_lists.songs");
+      await pool.query("drop trigger refuse on playlist_party.songs");
     }
 
     expect(await count()).toBe(before);

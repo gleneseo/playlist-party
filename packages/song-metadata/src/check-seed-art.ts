@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { migrationsFolder } from "@song-lists/db/migrate";
+import { migrationsFolder } from "@playlist-party/db/migrate";
 import {
   artChecks,
   checkAddress,

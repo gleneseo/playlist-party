@@ -1,7 +1,7 @@
 import type { BetterAuthOptions } from "better-auth";
 
 const authConfig: BetterAuthOptions = {
-  appName: "song-lists",
+  appName: "playlist-party",
   emailAndPassword: {
     enabled: true,
   },

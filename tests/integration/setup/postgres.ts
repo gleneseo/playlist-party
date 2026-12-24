@@ -2,8 +2,8 @@ import {
   PostgreSqlContainer,
   type StartedPostgreSqlContainer,
 } from "@testcontainers/postgresql";
-import { createDb } from "@song-lists/db";
-import { runMigrations } from "@song-lists/db/migrate";
+import { createDb } from "@playlist-party/db";
+import { runMigrations } from "@playlist-party/db/migrate";
 import { Client } from "pg";
 import { getContainerRuntimeClient } from "testcontainers";
 import type { TestProject } from "vitest/node";
@@ -16,7 +16,7 @@ const POSTGRES_IMAGE = "postgres:18-alpine";
  * `CREATE DATABASE ... TEMPLATE`, which is far faster than migrating again
  * and gives each file its own data to change freely.
  */
-const TEMPLATE_DATABASE = "song_lists_template";
+const TEMPLATE_DATABASE = "playlist_party_template";
 
 const databaseUri = (connectionUri: string, database: string): string => {
   const uri = new URL(connectionUri);

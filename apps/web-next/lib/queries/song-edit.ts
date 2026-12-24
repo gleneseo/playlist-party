@@ -1,5 +1,5 @@
 import { asc, eq } from "drizzle-orm";
-import { SONG_METADATA_STATUS, schema } from "@song-lists/db";
+import { SONG_METADATA_STATUS, schema } from "@playlist-party/db";
 import type { CreatableOption } from "@/components/add-song/creatable-autocomplete";
 import type { SongNote } from "@/lib/songs/song-details";
 import type { SongDetailsInput } from "@/lib/songs/song-details-input";

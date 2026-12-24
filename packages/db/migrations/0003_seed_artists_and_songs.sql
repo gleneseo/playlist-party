@@ -1,11 +1,11 @@
 -- Seed artists and songs
 --
--- Sample data for the song-lists demo: the artist roster and the songs by them.
+-- Sample data for the playlist-party demo: the artist roster and the songs by them.
 -- Rows resolve their foreign keys through resource_id, so the serial IDs are
 -- free to differ.
 
 
-INSERT INTO "song_lists"."artists" ("resource_id", "name", "created_at", "updated_at", "created_by", "updated_by")
+INSERT INTO "playlist_party"."artists" ("resource_id", "name", "created_at", "updated_at", "created_by", "updated_by")
 SELECT v.resource_id::uuid, v.name, v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid
 FROM (VALUES
 	(0, '62d95336-064f-46c8-9b4f-e9bfc37be7a4', '!!!', '2020-06-15', '2020-06-15', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000'),
@@ -2006,7 +2006,7 @@ FROM (VALUES
 ) AS v(ord, resource_id, name, created_at, updated_at, created_by, updated_by)
 ORDER BY v.ord;
 
-INSERT INTO "song_lists"."songs" ("resource_id", "title", "bio", "created_at", "updated_at", "created_by", "updated_by", "artist_id")
+INSERT INTO "playlist_party"."songs" ("resource_id", "title", "bio", "created_at", "updated_at", "created_by", "updated_by", "artist_id")
 SELECT v.resource_id::uuid, v.title, v.bio, v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid, r0.id
 FROM (VALUES
 	(0, '8939301d-51de-42b1-a6de-d3d1d4b8fb81', 'Only You (Bad Boy Remix)', NULL, '2020-08-19', '2020-08-19', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '369d01d5-e247-4687-9e49-8577b7c671e0'),
@@ -7650,7 +7650,7 @@ https://www.youtube.com/watch?v=Yc3u69gzl1A -Stuff', '2024-01-28', '2024-01-28',
 	(5676, 'a5104326-7cde-422e-a46e-4d2a0a1a83cb', 'Die Moritat Von Mackie Messer (The Ballad Of Mack The Knife)', NULL, '2026-10-28', '2026-10-28', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '1fed68a2-35d7-449c-b285-c0a3ef1166a6'),
 	(5677, 'f1ac1282-5ad0-4878-bed4-96f58bc79812', 'Luka', NULL, '2020-09-26', '2020-09-26', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '056c0e56-8c8d-4aa7-81d2-456ce4ed1928')
 ) AS v(ord, resource_id, title, bio, created_at, updated_at, created_by, updated_by, artist)
-JOIN "song_lists"."artists" r0 ON r0."resource_id" = v.artist::uuid
+JOIN "playlist_party"."artists" r0 ON r0."resource_id" = v.artist::uuid
 ORDER BY v.ord;
 --> statement-breakpoint
 
@@ -7662,7 +7662,7 @@ ORDER BY v.ord;
 -- ("Dog. - Stan") is theirs too, but keeps the nickname, which is half the fun.
 -- Any other line is credited to whoever added the song.
 -- Every note is dated when the song was added.
-INSERT INTO "song_lists"."song_notes" ("song_id", "body", "created_at", "updated_at", "created_by", "updated_by")
+INSERT INTO "playlist_party"."song_notes" ("song_id", "body", "created_at", "updated_at", "created_by", "updated_by")
 SELECT
   s.id,
   coalesce(CASE WHEN author.by_name THEN p.parts[1] END, p.line),
@@ -7670,7 +7670,7 @@ SELECT
   s.created_at,
   coalesce(author.id, s.created_by),
   coalesce(author.id, s.created_by)
-FROM "song_lists"."songs" s
+FROM "playlist_party"."songs" s
 CROSS JOIN LATERAL regexp_split_to_table(s.bio, E'\n') WITH ORDINALITY AS l(line, position)
 CROSS JOIN LATERAL (
   SELECT
@@ -7679,7 +7679,7 @@ CROSS JOIN LATERAL (
 ) AS p
 LEFT JOIN LATERAL (
   SELECT u.id, lower(u.name) = lower(p.parts[2]) AS by_name
-  FROM "song_lists"."users" u
+  FROM "playlist_party"."users" u
   WHERE p.parts IS NOT NULL
     AND u.id <> '00000000-0000-0000-0000-000000000000'
     AND (
@@ -7696,4 +7696,4 @@ WHERE p.line <> ''
 ORDER BY s.id, l.position;
 --> statement-breakpoint
 
-UPDATE "song_lists"."songs" SET "bio" = NULL WHERE "bio" IS NOT NULL;
+UPDATE "playlist_party"."songs" SET "bio" = NULL WHERE "bio" IS NOT NULL;

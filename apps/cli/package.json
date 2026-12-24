@@ -1,23 +1,23 @@
 {
-  "name": "@song-lists/cli",
-  "version": "1.0.0",
+  "name": "@playlist-party/cli",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "bin": {
-    "song-lists": "./dist/src/index.js"
+    "playlist-party": "./dist/src/index.js"
   },
   "scripts": {
     "clean": "rimraf dist",
     "start": "tsx src/index.ts",
     "build": "npm-run-all clean build:tsc docker:build",
     "build:tsc": "tsc -b",
-    "docker:build": "docker build ../.. --file Dockerfile --tag song-lists:latest",
-    "docker:run": "docker run --rm -it -t song-lists:latest"
+    "docker:build": "docker build ../.. --file Dockerfile --tag playlist-party:latest",
+    "docker:run": "docker run --rm -it -t playlist-party:latest"
   },
   "dependencies": {
     "@effect/platform-node": "^4.1.7",
-    "@song-lists/db": "1.0.0",
-    "@song-lists/song-metadata": "1.0.0",
+    "@playlist-party/db": "0.7.0",
+    "@playlist-party/song-metadata": "0.7.0",
     "effect": "^4.1.7"
   },
   "devDependencies": {

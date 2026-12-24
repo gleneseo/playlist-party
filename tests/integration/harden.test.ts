@@ -1,6 +1,6 @@
-import { createAuth } from "@song-lists/auth";
-import { createDb, schema } from "@song-lists/db";
-import { hardenPasswords } from "@song-lists/db/harden";
+import { createAuth } from "@playlist-party/auth";
+import { createDb, schema } from "@playlist-party/db";
+import { hardenPasswords } from "@playlist-party/db/harden";
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
 import { createIsolatedDatabase } from "./support/isolated-database.js";
 

@@ -4,16 +4,16 @@
 
 This repository is an npm-workspaces monorepo.
 
-| Path            | Package                | Role                                                      |
-| --------------- | ---------------------- | --------------------------------------------------------- |
-| `packages/db`   | `@song-lists/db`       | Drizzle schema, `createDb` factory, and the `migrations/` |
-| `packages/auth` | `@song-lists/auth`     | Better Auth `createAuth` factory over `@song-lists/db`    |
-| `apps/cli`      | `@song-lists/cli`      | The Effect CLI and its Docker image                       |
-| `apps/web-next` | `@song-lists/web-next` | The Next.js frontend                                      |
+| Path            | Package                    | Role                                                       |
+| --------------- | -------------------------- | ---------------------------------------------------------- |
+| `packages/db`   | `@playlist-party/db`       | Drizzle schema, `createDb` factory, and the `migrations/`  |
+| `packages/auth` | `@playlist-party/auth`     | Better Auth `createAuth` factory over `@playlist-party/db` |
+| `apps/cli`      | `@playlist-party/cli`      | The Effect CLI and its Docker image                        |
+| `apps/web-next` | `@playlist-party/web-next` | The Next.js frontend                                       |
 
 Internal packages resolve to their TypeScript source (`exports` points at
 `src/index.ts`); `tsc -b` from the root type-checks the whole graph. Run a
-single workspace's scripts with `npm run <script> -w @song-lists/<name>`.
+single workspace's scripts with `npm run <script> -w @playlist-party/<name>`.
 
 Web frontends are named `apps/web-<stack>` (`apps/web-next` today, an
 `apps/web-htmx` planned) rather than a single `apps/web`, since more than
@@ -45,7 +45,7 @@ config, since `lint:eslint:web-next` already covers them.
 
 ### Why apps/web-next is pinned to webpack, not Turbopack
 
-Every `@song-lists/*` package is consumed as raw TypeScript source and, like
+Every `@playlist-party/*` package is consumed as raw TypeScript source and, like
 the rest of the monorepo, writes relative imports with an explicit `.js`
 extension that resolves to a sibling `.ts` file (required for plain
 `tsc`/`tsx`/Node ESM). Turbopack has no supported way to apply that mapping
@@ -55,8 +55,8 @@ config explicitly excludes `node_modules`); webpack can, via a custom
 `webpack()` hook. So this app's `dev`/`build` scripts pass `--webpack`
 explicitly rather than using Next 16's Turbopack default.
 
-Relatedly, `@song-lists/db`'s migration runner (`runMigrations`,
-`migrationsFolder`) is exported from a separate `@song-lists/db/migrate`
+Relatedly, `@playlist-party/db`'s migration runner (`runMigrations`,
+`migrationsFolder`) is exported from a separate `@playlist-party/db/migrate`
 subpath rather than the main package entry point. It resolves a filesystem
 path via `new URL(..., import.meta.url)` at module scope, which a bundler
 tries to statically resolve as an asset/module reference and fails on --
@@ -87,6 +87,23 @@ stays legible instead of implicit. `apps/web-next/lib` currently has
 `include` in the root `vitest.config.ts`) and `search/` (pure app logic;
 covered). New code goes into an existing subfolder if it fits, or a new
 purpose-named one -- never loose in `lib/` itself.
+
+## Versioning
+
+The project follows [semantic versioning](https://semver.org/) and is still
+before 1.0. The root and every workspace share one version, and the workspaces
+pin each other to it exactly, so a bump changes every `package.json` and the
+lockfile together. While the major version is 0, the type of a pull request's
+change decides the bump:
+
+| Change                                | Bump  |
+| ------------------------------------- | ----- |
+| `feat`, or anything breaking (`!`)    | minor |
+| `fix`                                 | patch |
+| Any other type (`chore`, `docs`, ...) | none  |
+
+Make the bump in the same pull request as the change. Once it merges, tag the
+merge commit on `master` as `v<version>`.
 
 ## Vendored package sources
 

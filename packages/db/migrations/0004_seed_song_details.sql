@@ -1,6 +1,6 @@
 -- Seed song details
 --
--- Sample data for the song-lists demo: featured artists, covers, and film/TV
+-- Sample data for the playlist-party demo: featured artists, covers, and film/TV
 -- productions for the songs seeded in 0003_seed_artists_and_songs.sql, plus
 -- each song's iTunes lookup result (album art, album, and year, or that
 -- nothing was found), so a fresh database needs no lookup run.
@@ -8,7 +8,7 @@
 -- free to differ.
 
 
-INSERT INTO "song_lists"."song_featured_artists" ("resource_id", "created_at", "updated_at", "created_by", "updated_by", "song_id", "artist_id")
+INSERT INTO "playlist_party"."song_featured_artists" ("resource_id", "created_at", "updated_at", "created_by", "updated_by", "song_id", "artist_id")
 SELECT v.resource_id::uuid, v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid, r0.id, r1.id
 FROM (VALUES
 	(0, '3f677b3b-e389-4f4b-a378-6429306016ba', '2020-08-19', '2020-08-19', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '8939301d-51de-42b1-a6de-d3d1d4b8fb81', '187a1809-2d16-4299-8094-b0047463f5df'),
@@ -429,11 +429,11 @@ FROM (VALUES
 	(429, 'dda92f91-c826-4f5e-bb4c-d967d57fbab7', '2022-05-21', '2022-05-21', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '4e328c41-3f23-4d42-8b15-4b60eec55ff3', '4729125d-f536-4ef8-84e3-3aa74135868d'),
 	(430, '77e6348a-920b-4503-b756-92dc7d60a4c2', '2020-04-17', '2020-04-17', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', 'a90bc5c9-f3f5-4376-b3ac-c8ec261d7a4d', '6d596f0f-3876-4b6a-9242-0e640f858f8f')
 ) AS v(ord, resource_id, created_at, updated_at, created_by, updated_by, song, artist)
-JOIN "song_lists"."songs" r0 ON r0."resource_id" = v.song::uuid
-JOIN "song_lists"."artists" r1 ON r1."resource_id" = v.artist::uuid
+JOIN "playlist_party"."songs" r0 ON r0."resource_id" = v.song::uuid
+JOIN "playlist_party"."artists" r1 ON r1."resource_id" = v.artist::uuid
 ORDER BY v.ord;
 
-INSERT INTO "song_lists"."song_covers" ("resource_id", "created_at", "updated_at", "created_by", "updated_by", "song_id", "original_song_id")
+INSERT INTO "playlist_party"."song_covers" ("resource_id", "created_at", "updated_at", "created_by", "updated_by", "song_id", "original_song_id")
 SELECT v.resource_id::uuid, v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid, r0.id, r1.id
 FROM (VALUES
 	(0, '79bb0e48-9648-404a-9828-805f1d0b2c01', '2021-02-03', '2021-02-03', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '34778f88-2ed7-4566-a67a-30afc1687df4', '2254ff7f-b9d7-4a24-99ef-71a1244c1c5d'),
@@ -535,11 +535,11 @@ FROM (VALUES
 	(99, '6dbd70e1-8197-4d3b-9b0c-a259692d7f7e', '2020-09-26', '2020-09-26', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', 'e88a3edb-5a62-4d1b-88e9-2d4419afb5b0', 'f1ac1282-5ad0-4878-bed4-96f58bc79812'),
 	(100, '2c1c82c9-b9ed-4aec-a04f-68bce6deef7c', '2020-11-25', '2020-11-25', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', 'b801e9b7-9155-4dad-b9d6-2bb08adf0f6a', 'f0c3437e-9687-4aeb-850e-7bbe6ec70ee7')
 ) AS v(ord, resource_id, created_at, updated_at, created_by, updated_by, song, original)
-JOIN "song_lists"."songs" r0 ON r0."resource_id" = v.song::uuid
-JOIN "song_lists"."songs" r1 ON r1."resource_id" = v.original::uuid
+JOIN "playlist_party"."songs" r0 ON r0."resource_id" = v.song::uuid
+JOIN "playlist_party"."songs" r1 ON r1."resource_id" = v.original::uuid
 ORDER BY v.ord;
 
-INSERT INTO "song_lists"."production_types" ("resource_id", "name", "created_at", "updated_at", "created_by", "updated_by")
+INSERT INTO "playlist_party"."production_types" ("resource_id", "name", "created_at", "updated_at", "created_by", "updated_by")
 SELECT v.resource_id::uuid, v.name, v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid
 FROM (VALUES
 	(0, '4d3de561-c4b6-48d5-9a1b-c2221d600e1e', 'Film', '2019-08-20', '2019-08-20', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000'),
@@ -548,7 +548,7 @@ FROM (VALUES
 ) AS v(ord, resource_id, name, created_at, updated_at, created_by, updated_by)
 ORDER BY v.ord;
 
-INSERT INTO "song_lists"."productions" ("resource_id", "name", "release_year", "created_at", "updated_at", "created_by", "updated_by", "type_id")
+INSERT INTO "playlist_party"."productions" ("resource_id", "name", "release_year", "created_at", "updated_at", "created_by", "updated_by", "type_id")
 SELECT v.resource_id::uuid, v.name, v.release_year::integer, v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid, r0.id
 FROM (VALUES
 	(0, 'e013443e-a1e1-4c8b-99b3-5603f2a0a66c', 'A Life Less Ordinary', '1997', '2021-02-03', '2021-02-03', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '4d3de561-c4b6-48d5-9a1b-c2221d600e1e'),
@@ -780,10 +780,10 @@ FROM (VALUES
 	(230, 'b4c1ab0b-3f9b-42de-9f34-e824b5fbd71a', 'The King Of Comedy', '1982', '2020-11-26', '2020-11-26', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '4d3de561-c4b6-48d5-9a1b-c2221d600e1e'),
 	(231, 'f4afc987-c247-4602-98cf-88891d7e54df', 'Orgazmo', '1997', '2026-10-29', '2026-10-29', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '4d3de561-c4b6-48d5-9a1b-c2221d600e1e')
 ) AS v(ord, resource_id, name, release_year, created_at, updated_at, created_by, updated_by, type)
-JOIN "song_lists"."production_types" r0 ON r0."resource_id" = v.type::uuid
+JOIN "playlist_party"."production_types" r0 ON r0."resource_id" = v.type::uuid
 ORDER BY v.ord;
 
-INSERT INTO "song_lists"."song_productions" ("resource_id", "created_at", "updated_at", "created_by", "updated_by", "song_id", "production_id")
+INSERT INTO "playlist_party"."song_productions" ("resource_id", "created_at", "updated_at", "created_by", "updated_by", "song_id", "production_id")
 SELECT v.resource_id::uuid, v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid, r0.id, r1.id
 FROM (VALUES
 	(0, 'e0ec202a-63ae-4ac2-8767-f5853cfa2213', '2021-02-03', '2021-02-03', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '0c03b191-37ac-4eb2-bbd1-1594ab9fcc02', '77012515-3de0-4f0f-a9b1-1fd6ba6efcf6'),
@@ -1163,12 +1163,12 @@ FROM (VALUES
 	(380, '5b0c1f0e-7d3a-4c58-9a46-2f1d8e6a9b71', '2026-10-29', '2026-10-29', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', '06e85837-fe4c-4643-bc36-f9d45e9c8f8b', 'ad72ed0a-faa3-47ab-be9c-8726a865bb96'),
 	(381, '6d65dd6a-56cb-4e88-a34f-4109d18e5579', '2026-10-29', '2026-10-29', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000', 'cdeebeab-3f6a-4928-b8e1-0f4460f20db0', 'f4afc987-c247-4602-98cf-88891d7e54df')
 ) AS v(ord, resource_id, created_at, updated_at, created_by, updated_by, song, production)
-JOIN "song_lists"."songs" r0 ON r0."resource_id" = v.song::uuid
-JOIN "song_lists"."productions" r1 ON r1."resource_id" = v.production::uuid
+JOIN "playlist_party"."songs" r0 ON r0."resource_id" = v.song::uuid
+JOIN "playlist_party"."productions" r1 ON r1."resource_id" = v.production::uuid
 ORDER BY v.ord;
 
 
-INSERT INTO "song_lists"."song_metadata" ("resource_id", "status", "source", "source_track_id", "artwork_url", "album_name", "release_year", "details_matched_by", "artwork_matched_by", "fetched_at", "created_at", "updated_at", "created_by", "updated_by", "song_id")
+INSERT INTO "playlist_party"."song_metadata" ("resource_id", "status", "source", "source_track_id", "artwork_url", "album_name", "release_year", "details_matched_by", "artwork_matched_by", "fetched_at", "created_at", "updated_at", "created_by", "updated_by", "song_id")
 SELECT v.resource_id::uuid, v.status, v.source, v.source_track_id, v.artwork_url, v.album_name, v.release_year::integer, v.details_matched_by, v.artwork_matched_by, v.fetched_at::timestamp, v.fetched_at::timestamp, v.fetched_at::timestamp, '00000000-0000-0000-0000-000000000000'::uuid, '00000000-0000-0000-0000-000000000000'::uuid, r0.id
 FROM (VALUES
 	(0, '01a15e20-f034-7317-9472-df3889c02518', 'matched', 'itunes', '79039021', 'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/3b/8d/2b3b8d43-1ea1-d85b-0bbd-fb6499b37b08/mzi.puxmnlmp.jpg/100x100bb.jpg', '112', '1996', 'auto', 'auto', '2026-10-23 10:47:17.525', '8939301d-51de-42b1-a6de-d3d1d4b8fb81'),
@@ -6777,5 +6777,5 @@ FROM (VALUES
 	(5668, '923c7729-76a4-4027-8e9f-9eb9d60680fd', 'matched', NULL, NULL, NULL, 'Die Dreigroschenoper (The Threepenny Opera)', '1928', 'manual', 'auto', '2026-10-28 00:00:00.000', 'a5104326-7cde-422e-a46e-4d2a0a1a83cb'),
 	(5669, 'a6ff8b1a-fa9d-48a0-a0fc-38490a81410b', 'matched', 'itunes', '1444012618', 'https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1a/a6/b4/1aa6b49e-6018-f8ba-c346-713d3c4ba24b/00075021513624.rgb.jpg/100x100bb.jpg', 'Solitude Standing', '1987', 'auto', 'auto', '2026-10-29 00:00:00.000', 'f1ac1282-5ad0-4878-bed4-96f58bc79812')
 ) AS v(ord, resource_id, status, source, source_track_id, artwork_url, album_name, release_year, details_matched_by, artwork_matched_by, fetched_at, song)
-JOIN "song_lists"."songs" r0 ON r0."resource_id" = v.song::uuid
+JOIN "playlist_party"."songs" r0 ON r0."resource_id" = v.song::uuid
 ORDER BY v.ord;

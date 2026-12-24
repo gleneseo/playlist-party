@@ -1,7 +1,7 @@
 import {
   LIST_EXTRA_COLUMN,
   type ListExtraColumn,
-} from "@song-lists/db/list-extra-column";
+} from "@playlist-party/db/list-extra-column";
 import type { SortColumn } from "./list-view";
 
 const KNOWN_COLUMNS: readonly string[] = Object.values(LIST_EXTRA_COLUMN);

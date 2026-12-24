@@ -1,4 +1,4 @@
-import { artworkUrlAtSize } from "@song-lists/song-metadata/artwork";
+import { artworkUrlAtSize } from "@playlist-party/song-metadata/artwork";
 import { ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { DetailsSection as Section } from "@/components/details-section";

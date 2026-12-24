@@ -14,7 +14,7 @@ WORKDIR /app
 FROM base AS build
 COPY . .
 RUN npm ci
-RUN npm run build:tsc --workspace @song-lists/cli
+RUN npm run build:tsc --workspace @playlist-party/cli
 
 FROM base AS prod-deps
 COPY . .

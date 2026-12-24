@@ -1,4 +1,4 @@
-import { createDb, schema, SYSTEM_USER_ID } from "@song-lists/db";
+import { createDb, schema, SYSTEM_USER_ID } from "@playlist-party/db";
 import { eq } from "drizzle-orm";
 import type { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
@@ -17,12 +17,14 @@ describe("song metadata, in the database", () => {
     }));
 
     const artist = await pool.query<{ id: number }>(
-      "select id from song_lists.artists limit 1",
+      "select id from playlist_party.artists limit 1",
     );
     // The seed ships with lookup results, so start from songs it has none for.
-    await pool.query("delete from song_lists.song_metadata where song_id <= 2");
+    await pool.query(
+      "delete from playlist_party.song_metadata where song_id <= 2",
+    );
     const songs = await pool.query<{ id: number }>(
-      "select id from song_lists.songs order by id limit 2",
+      "select id from playlist_party.songs order by id limit 2",
     );
 
     expect(artist.rows).toHaveLength(1);
@@ -51,7 +53,7 @@ describe("song metadata, in the database", () => {
   it("should ship with the lookup results already in, and none that failed", async () => {
     const counts = await pool.query<{ status: string; total: string }>(
       `select status, count(*) as total
-         from song_lists.song_metadata
+         from playlist_party.song_metadata
         where song_id > 2
         group by status`,
     );
@@ -65,8 +67,8 @@ describe("song metadata, in the database", () => {
 
   it("should ship every song a lookup matched with its album and year, and its art and track unless the art was set by hand, every hand-set one with its album and year, and every other with none", async () => {
     const incomplete = await pool.query(
-      `select s.title from song_lists.song_metadata m
-         join song_lists.songs s on s.id = m.song_id
+      `select s.title from playlist_party.song_metadata m
+         join playlist_party.songs s on s.id = m.song_id
         where (m.status = 'matched' and m.details_matched_by = 'auto'
                and (m.album_name is null or m.release_year is null
                     or (m.artwork_matched_by = 'auto'

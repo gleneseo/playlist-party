@@ -121,30 +121,30 @@ async function arrangeSong(
 
   return withDatabase(async (pool) => {
     const { rows: people } = await pool.query<{ id: string }>(
-      "select id from song_lists.users where name = 'Al'",
+      "select id from playlist_party.users where name = 'Al'",
     );
     const al = people[0]?.id;
     const artistId =
       details.sameArtistAs?.artistId ??
       (
         await pool.query<{ id: number }>(
-          "insert into song_lists.artists (name, created_by, updated_by) values ($1, $2, $2) returning id",
+          "insert into playlist_party.artists (name, created_by, updated_by) values ($1, $2, $2) returning id",
           [artist, al],
         )
       ).rows[0]?.id;
     const { rows: songs } = await pool.query<{ id: number }>(
-      "insert into song_lists.songs (title, artist_id, bio, created_by, updated_by) values ($1, $2, $3, $4, $4) returning id",
+      "insert into playlist_party.songs (title, artist_id, bio, created_by, updated_by) values ($1, $2, $3, $4, $4) returning id",
       [title, artistId, details.bio ?? null, al],
     );
     for (const note of details.notes ?? []) {
       await pool.query(
-        "insert into song_lists.song_notes (song_id, body, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.song_notes (song_id, body, created_by, updated_by) values ($1, $2, $3, $3)",
         [songs[0]?.id, note, al],
       );
     }
     await pool.query(
-      `insert into song_lists.list_songs (list_id, song_id, created_by, updated_by)
-       select id, $1, $2, $2 from song_lists.lists where name = $3`,
+      `insert into playlist_party.list_songs (list_id, song_id, created_by, updated_by)
+       select id, $1, $2, $2 from playlist_party.lists where name = $3`,
       [songs[0]?.id, al, details.list ?? "The Master List"],
     );
 
@@ -177,10 +177,10 @@ async function arrangeSongDetails(
 
   await withDatabase(async (pool) => {
     await pool.query(
-      `insert into song_lists.song_metadata
+      `insert into playlist_party.song_metadata
          (song_id, status, source, artwork_url, album_name, release_year, details_matched_by, artwork_matched_by, fetched_at, created_by, updated_by)
        select $1, $2, $3, $4, $5, $6, 'auto', 'auto', now(), id, id
-       from song_lists.users where name = 'Al'`,
+       from playlist_party.users where name = 'Al'`,
       [
         song.id,
         status,
@@ -206,9 +206,9 @@ async function idOf(
   return withDatabase(async (pool) => {
     const { rows } = await pool.query<{ id: number }>(
       table === "songs" && artist !== undefined
-        ? `select s.id from song_lists.songs s join song_lists.artists a on a.id = s.artist_id
+        ? `select s.id from playlist_party.songs s join playlist_party.artists a on a.id = s.artist_id
            where s.title = $1 and a.name = $2`
-        : `select id from song_lists.${table} where ${column} = $1`,
+        : `select id from playlist_party.${table} where ${column} = $1`,
       artist === undefined ? [name] : [name, artist],
     );
 

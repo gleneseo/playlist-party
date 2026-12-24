@@ -1,5 +1,5 @@
 import { asc, sql } from "drizzle-orm";
-import { schema } from "@song-lists/db";
+import { schema } from "@playlist-party/db";
 import { readSymbols } from "@/lib/text/read-symbols";
 import { db } from "./client";
 import { readSymbolsSql } from "./sort-key";

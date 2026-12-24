@@ -4,9 +4,9 @@
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "song_lists.accounts": {
+    "playlist_party.accounts": {
       "name": "accounts",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -113,7 +113,7 @@
           "tableFrom": "accounts",
           "columnsFrom": ["user_id"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "cascade"
@@ -125,9 +125,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.artists": {
+    "playlist_party.artists": {
       "name": "artists",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -182,7 +182,7 @@
           "tableFrom": "artists",
           "columnsFrom": ["created_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -192,7 +192,7 @@
           "tableFrom": "artists",
           "columnsFrom": ["updated_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -210,9 +210,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.list_songs": {
+    "playlist_party.list_songs": {
       "name": "list_songs",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -273,7 +273,7 @@
           "tableFrom": "list_songs",
           "columnsFrom": ["list_id"],
           "tableTo": "lists",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -283,7 +283,7 @@
           "tableFrom": "list_songs",
           "columnsFrom": ["song_id"],
           "tableTo": "songs",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -293,7 +293,7 @@
           "tableFrom": "list_songs",
           "columnsFrom": ["created_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -303,7 +303,7 @@
           "tableFrom": "list_songs",
           "columnsFrom": ["updated_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -321,9 +321,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.lists": {
+    "playlist_party.lists": {
       "name": "lists",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -385,7 +385,7 @@
           "tableFrom": "lists",
           "columnsFrom": ["created_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -395,7 +395,7 @@
           "tableFrom": "lists",
           "columnsFrom": ["updated_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -413,9 +413,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.password_guesses": {
+    "playlist_party.password_guesses": {
       "name": "password_guesses",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -459,7 +459,7 @@
           "name": "password_guesses_user_id_users_id_fk",
           "tableFrom": "password_guesses",
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsFrom": ["user_id"],
           "columnsTo": ["id"],
           "onDelete": "cascade",
@@ -472,9 +472,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.production_types": {
+    "playlist_party.production_types": {
       "name": "production_types",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -529,7 +529,7 @@
           "tableFrom": "production_types",
           "columnsFrom": ["created_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -539,7 +539,7 @@
           "tableFrom": "production_types",
           "columnsFrom": ["updated_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -557,9 +557,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.productions": {
+    "playlist_party.productions": {
       "name": "productions",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -626,7 +626,7 @@
           "tableFrom": "productions",
           "columnsFrom": ["type_id"],
           "tableTo": "production_types",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -636,7 +636,7 @@
           "tableFrom": "productions",
           "columnsFrom": ["created_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -646,7 +646,7 @@
           "tableFrom": "productions",
           "columnsFrom": ["updated_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -664,9 +664,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.rate_limits": {
+    "playlist_party.rate_limits": {
       "name": "rate_limits",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -708,9 +708,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.sessions": {
+    "playlist_party.sessions": {
       "name": "sessions",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -787,7 +787,7 @@
           "tableFrom": "sessions",
           "columnsFrom": ["user_id"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "cascade"
@@ -805,9 +805,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.song_advocates": {
+    "playlist_party.song_advocates": {
       "name": "song_advocates",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -868,7 +868,7 @@
           "tableFrom": "song_advocates",
           "columnsFrom": ["song_id"],
           "tableTo": "songs",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -878,7 +878,7 @@
           "tableFrom": "song_advocates",
           "columnsFrom": ["user_id"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -888,7 +888,7 @@
           "tableFrom": "song_advocates",
           "columnsFrom": ["created_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -898,7 +898,7 @@
           "tableFrom": "song_advocates",
           "columnsFrom": ["updated_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -921,9 +921,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.song_covers": {
+    "playlist_party.song_covers": {
       "name": "song_covers",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -984,7 +984,7 @@
           "tableFrom": "song_covers",
           "columnsFrom": ["song_id"],
           "tableTo": "songs",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -994,7 +994,7 @@
           "tableFrom": "song_covers",
           "columnsFrom": ["original_song_id"],
           "tableTo": "songs",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1004,7 +1004,7 @@
           "tableFrom": "song_covers",
           "columnsFrom": ["created_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1014,7 +1014,7 @@
           "tableFrom": "song_covers",
           "columnsFrom": ["updated_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1037,9 +1037,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.song_featured_artists": {
+    "playlist_party.song_featured_artists": {
       "name": "song_featured_artists",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -1100,7 +1100,7 @@
           "tableFrom": "song_featured_artists",
           "columnsFrom": ["song_id"],
           "tableTo": "songs",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1110,7 +1110,7 @@
           "tableFrom": "song_featured_artists",
           "columnsFrom": ["artist_id"],
           "tableTo": "artists",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1120,7 +1120,7 @@
           "tableFrom": "song_featured_artists",
           "columnsFrom": ["created_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1130,7 +1130,7 @@
           "tableFrom": "song_featured_artists",
           "columnsFrom": ["updated_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1153,9 +1153,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.song_metadata": {
+    "playlist_party.song_metadata": {
       "name": "song_metadata",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -1263,7 +1263,7 @@
           "name": "song_metadata_song_id_songs_id_fk",
           "tableFrom": "song_metadata",
           "tableTo": "songs",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsFrom": ["song_id"],
           "columnsTo": ["id"],
           "onDelete": "no action",
@@ -1273,7 +1273,7 @@
           "name": "song_metadata_created_by_users_id_fk",
           "tableFrom": "song_metadata",
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsFrom": ["created_by"],
           "columnsTo": ["id"],
           "onDelete": "no action",
@@ -1283,7 +1283,7 @@
           "name": "song_metadata_updated_by_users_id_fk",
           "tableFrom": "song_metadata",
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsFrom": ["updated_by"],
           "columnsTo": ["id"],
           "onDelete": "no action",
@@ -1307,9 +1307,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.song_notes": {
+    "playlist_party.song_notes": {
       "name": "song_notes",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -1385,7 +1385,7 @@
           "name": "song_notes_song_id_songs_id_fk",
           "tableFrom": "song_notes",
           "tableTo": "songs",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsFrom": ["song_id"],
           "columnsTo": ["id"],
           "onDelete": "no action",
@@ -1395,7 +1395,7 @@
           "name": "song_notes_created_by_users_id_fk",
           "tableFrom": "song_notes",
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsFrom": ["created_by"],
           "columnsTo": ["id"],
           "onDelete": "no action",
@@ -1405,7 +1405,7 @@
           "name": "song_notes_updated_by_users_id_fk",
           "tableFrom": "song_notes",
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsFrom": ["updated_by"],
           "columnsTo": ["id"],
           "onDelete": "no action",
@@ -1424,9 +1424,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.song_productions": {
+    "playlist_party.song_productions": {
       "name": "song_productions",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -1487,7 +1487,7 @@
           "tableFrom": "song_productions",
           "columnsFrom": ["song_id"],
           "tableTo": "songs",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1497,7 +1497,7 @@
           "tableFrom": "song_productions",
           "columnsFrom": ["production_id"],
           "tableTo": "productions",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1507,7 +1507,7 @@
           "tableFrom": "song_productions",
           "columnsFrom": ["created_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1517,7 +1517,7 @@
           "tableFrom": "song_productions",
           "columnsFrom": ["updated_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1540,9 +1540,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.song_search": {
+    "playlist_party.song_search": {
       "name": "song_search",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "song_id": {
           "name": "song_id",
@@ -1579,7 +1579,7 @@
           "name": "song_search_song_id_songs_id_fk",
           "tableFrom": "song_search",
           "tableTo": "songs",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsFrom": ["song_id"],
           "columnsTo": ["id"],
           "onDelete": "cascade",
@@ -1592,9 +1592,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.songs": {
+    "playlist_party.songs": {
       "name": "songs",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -1661,7 +1661,7 @@
           "tableFrom": "songs",
           "columnsFrom": ["artist_id"],
           "tableTo": "artists",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1671,7 +1671,7 @@
           "tableFrom": "songs",
           "columnsFrom": ["created_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1681,7 +1681,7 @@
           "tableFrom": "songs",
           "columnsFrom": ["updated_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1699,9 +1699,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.users": {
+    "playlist_party.users": {
       "name": "users",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -1800,7 +1800,7 @@
           "tableFrom": "users",
           "columnsFrom": ["created_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1810,7 +1810,7 @@
           "tableFrom": "users",
           "columnsFrom": ["updated_by"],
           "tableTo": "users",
-          "schemaTo": "song_lists",
+          "schemaTo": "playlist_party",
           "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "no action"
@@ -1828,9 +1828,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "song_lists.verifications": {
+    "playlist_party.verifications": {
       "name": "verifications",
-      "schema": "song_lists",
+      "schema": "playlist_party",
       "columns": {
         "id": {
           "name": "id",
@@ -1899,7 +1899,7 @@
   },
   "enums": {},
   "schemas": {
-    "song_lists": "song_lists"
+    "playlist_party": "playlist_party"
   },
   "views": {},
   "sequences": {},

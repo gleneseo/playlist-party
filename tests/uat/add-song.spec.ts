@@ -88,9 +88,9 @@ test.describe("adding a song", () => {
         note: string;
         author: string;
       }>(
-        `select s.bio, n.body note, u.name author from song_lists.songs s
-         join song_lists.song_notes n on n.song_id = s.id
-         join song_lists.users u on u.id = n.created_by where s.title = $1`,
+        `select s.bio, n.body note, u.name author from playlist_party.songs s
+         join playlist_party.song_notes n on n.song_id = s.id
+         join playlist_party.users u on u.id = n.created_by where s.title = $1`,
         [title],
       );
       expect(rows).toEqual([
@@ -152,7 +152,7 @@ test.describe("adding a song", () => {
     ).toBeVisible();
     await withDatabase(async (pool) => {
       const { rows } = await pool.query<{ n: string }>(
-        "select count(*) n from song_lists.artists where name = 'Beck'",
+        "select count(*) n from playlist_party.artists where name = 'Beck'",
       );
       expect(rows[0]?.n).toBe("1");
     });
@@ -215,8 +215,8 @@ test.describe("adding a song", () => {
 
     await withDatabase(async (pool) => {
       const { rows } = await pool.query<{ year: number; type: string }>(
-        `select p.release_year as year, t.name as type from song_lists.productions p
-         join song_lists.production_types t on t.id = p.type_id where p.name = $1`,
+        `select p.release_year as year, t.name as type from playlist_party.productions p
+         join playlist_party.production_types t on t.id = p.type_id where p.name = $1`,
         [film],
       );
       expect(rows).toEqual([{ year: 1999, type: "Television" }]);
@@ -250,7 +250,7 @@ test.describe("adding a song", () => {
     ).toBeVisible();
     await withDatabase(async (pool) => {
       const { rows } = await pool.query<{ artist: string }>(
-        `select a.name artist from song_lists.songs s join song_lists.artists a on a.id = s.artist_id where s.title = $1`,
+        `select a.name artist from playlist_party.songs s join playlist_party.artists a on a.id = s.artist_id where s.title = $1`,
         [original],
       );
       expect(rows).toEqual([{ artist: originalArtist }]);
@@ -668,7 +668,7 @@ async function savedDetails(title: string) {
       details_matched_by: string;
     }>(
       `select m.status, m.album_name, m.release_year, m.artwork_url, m.source, m.details_matched_by
-       from song_lists.song_metadata m join song_lists.songs s on s.id = m.song_id
+       from playlist_party.song_metadata m join playlist_party.songs s on s.id = m.song_id
        where s.title = $1`,
       [title],
     );
@@ -761,7 +761,7 @@ test.describe("looking the song up comes first", () => {
     await expect(page.getByText(/was added successfully/)).toHaveCount(0);
     await withDatabase(async (pool) => {
       const { rowCount } = await pool.query(
-        "select 1 from song_lists.songs where title = $1",
+        "select 1 from playlist_party.songs where title = $1",
         [title],
       );
       expect(rowCount).toBe(0);
@@ -1020,7 +1020,7 @@ test.describe("looking up album details while adding a song", () => {
     await expect(page.getByText(/The year must be four digits/)).toBeVisible();
     await withDatabase(async (pool) => {
       const { rowCount } = await pool.query(
-        "select 1 from song_lists.songs where title = $1",
+        "select 1 from playlist_party.songs where title = $1",
         [title],
       );
       expect(rowCount).toBe(0);

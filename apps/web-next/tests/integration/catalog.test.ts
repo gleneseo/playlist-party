@@ -225,7 +225,7 @@ describe("searching and looking up the catalog, against the real database", () =
       const id = await artistId(pool, "Beck");
       const details = await artistDetails.getArtistDetails(id);
       const { rows } = await pool.query<{ n: string }>(
-        "select count(*) n from song_lists.songs where artist_id = $1",
+        "select count(*) n from playlist_party.songs where artist_id = $1",
         [id],
       );
 
@@ -298,7 +298,7 @@ describe("searching and looking up the catalog, against the real database", () =
       const id = await songId(pool, "Summer Song", "Joe Satriani");
       const data = await songEdit.getSongEditData(id);
       const { rows } = await pool.query<{ user_id: string }>(
-        "select user_id from song_lists.song_advocates where song_id = $1",
+        "select user_id from playlist_party.song_advocates where song_id = $1",
         [id],
       );
 
@@ -313,21 +313,21 @@ describe("searching and looking up the catalog, against the real database", () =
       const production = await productionId(pool, "Heavy Metal", 1981);
       const al = (
         await pool.query<{ id: string }>(
-          "select id from song_lists.users where name = 'Al'",
+          "select id from playlist_party.users where name = 'Al'",
         )
       ).rows[0]?.id;
       const song = (
         await pool.query<{ id: number }>(
-          "insert into song_lists.songs (title, artist_id, created_by, updated_by) values ('Zz Edit Data Song', $1, $2, $2) returning id",
+          "insert into playlist_party.songs (title, artist_id, created_by, updated_by) values ('Zz Edit Data Song', $1, $2, $2) returning id",
           [artist, al],
         )
       ).rows[0]?.id as number;
       await pool.query(
-        "insert into song_lists.song_featured_artists (song_id, artist_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.song_featured_artists (song_id, artist_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [song, featured, al],
       );
       await pool.query(
-        "insert into song_lists.song_productions (song_id, production_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.song_productions (song_id, production_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [song, production, al],
       );
 

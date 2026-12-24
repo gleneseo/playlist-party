@@ -1,13 +1,13 @@
 import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { APIError } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { schema, type Database } from "@song-lists/db";
+import { schema, type Database } from "@playlist-party/db";
 import authConfig from "./config.js";
 
 /**
  * Builds a Better Auth instance bound to a caller-supplied database.
  *
- * The `db` handle comes from `@song-lists/db`'s `createDb`, so each app owns
+ * The `db` handle comes from `@playlist-party/db`'s `createDb`, so each app owns
  * its own connection. `overrides` is merged over the shared {@link authConfig}
  * base -- tests use it to pin `baseURL`, apps to set provider credentials.
  */

@@ -1,5 +1,5 @@
 import { and, eq, sql } from "drizzle-orm";
-import { schema } from "@song-lists/db";
+import { schema } from "@playlist-party/db";
 import { selectDuplicateMatches } from "@/lib/search/select-duplicate-matches";
 import { readSymbols } from "@/lib/text/read-symbols";
 import { db } from "./client";

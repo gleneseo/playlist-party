@@ -1,6 +1,6 @@
 import type { ExtractTablesWithRelations } from "drizzle-orm";
 import type { NodePgTransaction } from "drizzle-orm/node-postgres";
-import { schema } from "@song-lists/db";
+import { schema } from "@playlist-party/db";
 import { normalizeText } from "@/lib/text/normalize";
 
 type Transaction = NodePgTransaction<

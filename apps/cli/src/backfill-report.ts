@@ -2,7 +2,7 @@ import type {
   BackfillProgress,
   BackfillSummary,
   SongMetadataReportRow,
-} from "@song-lists/song-metadata";
+} from "@playlist-party/song-metadata";
 
 /** "45s", "12m", "4h 40m": roughly how long, for someone deciding when to run it. */
 function formatDuration(milliseconds: number): string {

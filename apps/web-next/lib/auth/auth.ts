@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { createAuth } from "@song-lists/auth";
+import { createAuth } from "@playlist-party/auth";
 import { db } from "@/lib/queries/client";
 
 /**

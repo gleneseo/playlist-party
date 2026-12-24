@@ -1,7 +1,7 @@
 import type {
   SONG_METADATA_SOURCE,
   SONG_METADATA_STATUS,
-} from "@song-lists/db";
+} from "@playlist-party/db";
 
 /** What a lookup found out about a song. */
 type SongLookupResult =

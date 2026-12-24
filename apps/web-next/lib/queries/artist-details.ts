@@ -1,5 +1,5 @@
 import { eq, countDistinct } from "drizzle-orm";
-import { schema } from "@song-lists/db";
+import { schema } from "@playlist-party/db";
 import {
   toArtistDetails,
   type ArtistDetails,

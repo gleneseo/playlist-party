@@ -32,7 +32,7 @@ describe("an admin managing lists, through the real database", () => {
   const listRow = async (id: number) =>
     (
       await pool.query(
-        "select name, extra_columns, created_by, updated_by from song_lists.lists where id = $1",
+        "select name, extra_columns, created_by, updated_by from playlist_party.lists where id = $1",
         [id],
       )
     ).rows[0];
@@ -41,7 +41,7 @@ describe("an admin managing lists, through the real database", () => {
     Number(
       (
         await pool.query<{ id: number }>(
-          "select id from song_lists.lists where name = $1",
+          "select id from playlist_party.lists where name = $1",
           [name],
         )
       ).rows[0]?.id,
@@ -225,16 +225,17 @@ describe("an admin managing lists, through the real database", () => {
       session.userId = al;
       const id = await create("Zz Full");
       const { rows: songs } = await pool.query<{ id: number }>(
-        "select id from song_lists.songs order by id limit 2",
+        "select id from playlist_party.songs order by id limit 2",
       );
       for (const song of songs) {
         await pool.query(
-          "insert into song_lists.list_songs (list_id, song_id, created_by, updated_by) values ($1, $2, $3, $3)",
+          "insert into playlist_party.list_songs (list_id, song_id, created_by, updated_by) values ($1, $2, $3, $3)",
           [id, song.id, al],
         );
       }
       const before = Number(
-        (await pool.query("select count(*) n from song_lists.songs")).rows[0].n,
+        (await pool.query("select count(*) n from playlist_party.songs"))
+          .rows[0].n,
       );
 
       expect(await manage.deleteList(id)).toEqual({ status: "deleted" });
@@ -242,15 +243,15 @@ describe("an admin managing lists, through the real database", () => {
       expect(
         (
           await pool.query(
-            "select count(*) n from song_lists.list_songs where list_id = $1",
+            "select count(*) n from playlist_party.list_songs where list_id = $1",
             [id],
           )
         ).rows[0].n,
       ).toBe("0");
       expect(
         Number(
-          (await pool.query("select count(*) n from song_lists.songs")).rows[0]
-            .n,
+          (await pool.query("select count(*) n from playlist_party.songs"))
+            .rows[0].n,
         ),
       ).toBe(before);
     });

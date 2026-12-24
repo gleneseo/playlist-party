@@ -1,4 +1,4 @@
-import type { BackfillSummary } from "@song-lists/song-metadata";
+import type { BackfillSummary } from "@playlist-party/song-metadata";
 import { describe, expect, it } from "vitest";
 import {
   formatDuration,

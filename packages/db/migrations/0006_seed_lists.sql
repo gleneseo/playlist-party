@@ -1,6 +1,6 @@
 -- Seed lists
 --
--- Sample data for the song-lists demo: the curated lists and their membership.
+-- Sample data for the playlist-party demo: the curated lists and their membership.
 -- Each list_songs row is attributed to the person who added the song to that
 -- list. The Master List is the full catalog, created and populated here in one
 -- pass.
@@ -8,7 +8,7 @@
 -- extra_columns turns on optional columns for a list's page. Every list shows
 -- the standard columns; Best Soundtrack Yams also shows Productions.
 
-INSERT INTO "song_lists"."lists" ("resource_id", "name", "extra_columns", "created_at", "updated_at", "created_by", "updated_by")
+INSERT INTO "playlist_party"."lists" ("resource_id", "name", "extra_columns", "created_at", "updated_at", "created_by", "updated_by")
 SELECT v.resource_id::uuid, v.name, v.extra_columns::text[], v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid
 FROM (VALUES
 	(0, '01a1539d-20d9-78e5-9e4f-69c3a2661113', 'The Master List', '{}', '2019-08-16', '2019-08-16', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000'),
@@ -22,7 +22,7 @@ FROM (VALUES
 ) AS v(ord, resource_id, name, extra_columns, created_at, updated_at, created_by, updated_by)
 ORDER BY v.ord;
 
-INSERT INTO "song_lists"."list_songs" ("resource_id", "created_at", "updated_at", "created_by", "updated_by", "list_id", "song_id")
+INSERT INTO "playlist_party"."list_songs" ("resource_id", "created_at", "updated_at", "created_by", "updated_by", "list_id", "song_id")
 SELECT v.resource_id::uuid, v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid, r0.id, r1.id
 FROM (VALUES
 	(0, '4149a7ed-ad02-42bf-9d55-ea49475b4c07', '2021-06-18', '2021-06-18', '2067c2e2-d71f-4d93-98b3-caefeefa81c1', '2067c2e2-d71f-4d93-98b3-caefeefa81c1', '43e9a898-c40f-4069-8528-990377eba64c', 'a33b3eb9-1788-4b85-9639-601207f2ad4c'),
@@ -6441,6 +6441,6 @@ FROM (VALUES
 	(6490, '4a7dcc84-774d-4aa2-834f-324d920ff0bd', '2020-06-11', '2020-06-11', '2067c2e2-d71f-4d93-98b3-caefeefa81c1', '2067c2e2-d71f-4d93-98b3-caefeefa81c1', '399b220d-611f-4438-829a-26e8dd212a37', '6469cef2-5635-4106-8193-2a315cc39f77'),
 	(6491, 'cab7d15d-1c0e-41b9-9a21-80489123050f', '2021-01-15', '2021-01-15', '2067c2e2-d71f-4d93-98b3-caefeefa81c1', '2067c2e2-d71f-4d93-98b3-caefeefa81c1', '399b220d-611f-4438-829a-26e8dd212a37', '2a82ff98-d44d-45c1-9aeb-1fea154dca78')
 ) AS v(ord, resource_id, created_at, updated_at, created_by, updated_by, list, song)
-JOIN "song_lists"."lists" r0 ON r0."resource_id" = v.list::uuid
-JOIN "song_lists"."songs" r1 ON r1."resource_id" = v.song::uuid
+JOIN "playlist_party"."lists" r0 ON r0."resource_id" = v.list::uuid
+JOIN "playlist_party"."songs" r1 ON r1."resource_id" = v.song::uuid
 ORDER BY v.ord;

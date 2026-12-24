@@ -102,7 +102,7 @@ async function globalSetup(): Promise<() => Promise<void>> {
     run(
       "migrate",
       "npm",
-      ["run", "db:migrate", "-w", "@song-lists/db"],
+      ["run", "db:migrate", "-w", "@playlist-party/db"],
       REPO,
       env,
     );

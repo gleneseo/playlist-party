@@ -5,7 +5,7 @@ import {
 } from "drizzle-orm";
 import { getTableConfig, pgTable, serial } from "drizzle-orm/pg-core";
 import { describe, expect, it } from "vitest";
-import * as schema from "../../../src/schema/song-lists.js";
+import * as schema from "../../../src/schema/playlist-party.js";
 import {
   accounts,
   actorColumns,
@@ -25,7 +25,7 @@ import {
   songs,
   songSearch,
   users,
-} from "../../../src/schema/song-lists.js";
+} from "../../../src/schema/playlist-party.js";
 
 /**
  * Mirrors exactly what `drizzle(pool, { schema })` does with this schema

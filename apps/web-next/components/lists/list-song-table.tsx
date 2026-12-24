@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
-import type { ListExtraColumn } from "@song-lists/db/list-extra-column";
+import type { ListExtraColumn } from "@playlist-party/db/list-extra-column";
 import { ClampedText } from "@/components/clamped-text";
 import { DetailsLink } from "@/components/details-link";
 import { SongThumbnail } from "@/components/songs/song-thumbnail";

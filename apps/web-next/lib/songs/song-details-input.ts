@@ -1,4 +1,4 @@
-import { SONG_METADATA_SOURCE } from "@song-lists/db/song-metadata";
+import { SONG_METADATA_SOURCE } from "@playlist-party/db/song-metadata";
 
 /**
  * The album details of a song as an admin has them in the form: all text, as

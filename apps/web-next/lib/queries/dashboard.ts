@@ -1,6 +1,6 @@
 import { asc, count, countDistinct, desc, eq, ne, sql } from "drizzle-orm";
 import { cache } from "react";
-import { schema, SYSTEM_USER_ID } from "@song-lists/db";
+import { schema, SYSTEM_USER_ID } from "@playlist-party/db";
 import type { YearCount } from "@/lib/dashboard/activity-by-year";
 import type { Contributor } from "@/lib/dashboard/build-leaderboard";
 import { songOfTheDayIndex } from "@/lib/dashboard/song-of-the-day";

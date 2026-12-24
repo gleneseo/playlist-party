@@ -34,7 +34,7 @@ function unquote(value: string): string {
 
 /** The text between the `INSERT` into a table and the end of its `VALUES` list. */
 function insertBlock(sql: string, table: string): string {
-  const start = sql.indexOf(`INSERT INTO "song_lists"."${table}"`);
+  const start = sql.indexOf(`INSERT INTO "playlist_party"."${table}"`);
   const end = sql.indexOf(") AS v(", start);
 
   return start === -1 || end === -1 ? "" : sql.slice(start, end);

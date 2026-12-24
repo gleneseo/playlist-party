@@ -1,4 +1,4 @@
-import { USER_ROLE } from "@song-lists/db/user-role";
+import { USER_ROLE } from "@playlist-party/db/user-role";
 import { normalizeText } from "@/lib/text/normalize";
 import { validateEmail } from "./validate-email";
 

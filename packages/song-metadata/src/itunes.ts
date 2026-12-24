@@ -1,4 +1,4 @@
-import { SONG_METADATA_SOURCE, SONG_METADATA_STATUS } from "@song-lists/db";
+import { SONG_METADATA_SOURCE, SONG_METADATA_STATUS } from "@playlist-party/db";
 import {
   chooseMatch,
   isProperAlbum,

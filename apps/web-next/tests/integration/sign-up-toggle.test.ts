@@ -47,7 +47,7 @@ describe("public sign-up, switched by the environment", () => {
     Number(
       (
         await pool.query<{ n: string }>(
-          "select count(*) n from song_lists.users where email = $1",
+          "select count(*) n from playlist_party.users where email = $1",
           [email],
         )
       ).rows[0]?.n,

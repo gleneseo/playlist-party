@@ -1,4 +1,4 @@
-import { schema } from "@song-lists/db";
+import { schema } from "@playlist-party/db";
 
 /**
  * Aggregate functions (min, max, ...) hand timestamps back as raw strings.

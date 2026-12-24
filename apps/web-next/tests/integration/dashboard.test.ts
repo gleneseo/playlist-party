@@ -26,31 +26,31 @@ describe("the dashboard queries, against the real schema and seed data", () => {
 
       expect(stats.songsAdded).toBe(
         await number(
-          "select count(*) n from song_lists.song_advocates where user_id = $1",
+          "select count(*) n from playlist_party.song_advocates where user_id = $1",
           [al],
         ),
       );
       expect(stats.artistsCovered).toBe(
         await number(
-          `select count(distinct s.artist_id) n from song_lists.song_advocates sa
-           join song_lists.songs s on s.id = sa.song_id where sa.user_id = $1`,
+          `select count(distinct s.artist_id) n from playlist_party.song_advocates sa
+           join playlist_party.songs s on s.id = sa.song_id where sa.user_id = $1`,
           [al],
         ),
       );
       expect(stats.listAdditions).toBe(
         await number(
-          "select count(*) n from song_lists.list_songs where created_by = $1",
+          "select count(*) n from playlist_party.list_songs where created_by = $1",
           [al],
         ),
       );
       expect(stats.listsContributedTo).toBe(
         await number(
-          "select count(distinct list_id) n from song_lists.list_songs where created_by = $1",
+          "select count(distinct list_id) n from playlist_party.list_songs where created_by = $1",
           [al],
         ),
       );
       expect(stats.catalogSongs).toBe(
-        await number("select count(*) n from song_lists.songs"),
+        await number("select count(*) n from playlist_party.songs"),
       );
     });
 
@@ -110,8 +110,8 @@ describe("the dashboard queries, against the real schema and seed data", () => {
     it("should rank the artists they've added the most songs by", async () => {
       const top = await dashboard.getUserTopArtists(al, 5);
       const { rows } = await pool.query<{ n: string }>(
-        `select count(*) n from song_lists.song_advocates sa
-         join song_lists.songs s on s.id = sa.song_id
+        `select count(*) n from playlist_party.song_advocates sa
+         join playlist_party.songs s on s.id = sa.song_id
          where sa.user_id = $1 group by s.artist_id order by n desc limit 1`,
         [al],
       );
@@ -131,7 +131,7 @@ describe("the dashboard queries, against the real schema and seed data", () => {
     it("should count what each contributor added, leaving out the System user", async () => {
       const contributors = await dashboard.getContributors();
       const { rows } = await pool.query<{ user_id: string; n: string }>(
-        `select user_id, count(*) n from song_lists.song_advocates
+        `select user_id, count(*) n from playlist_party.song_advocates
          where user_id <> '00000000-0000-0000-0000-000000000000' group by user_id`,
       );
 
@@ -149,10 +149,10 @@ describe("the dashboard queries, against the real schema and seed data", () => {
     it("should show the newest songs on The Master List, newest first", async () => {
       const additions = await dashboard.getMasterListAdditions(10);
       const { rows } = await pool.query<{ id: number }>(
-        `select s.id from song_lists.songs s
+        `select s.id from playlist_party.songs s
          where exists (
-           select 1 from song_lists.list_songs ls
-           join song_lists.lists l on l.id = ls.list_id
+           select 1 from playlist_party.list_songs ls
+           join playlist_party.lists l on l.id = ls.list_id
            where ls.song_id = s.id and l.name = 'The Master List')
          order by s.created_at desc, s.id desc limit 10`,
       );
@@ -164,10 +164,10 @@ describe("the dashboard queries, against the real schema and seed data", () => {
 
     it("should leave out a song that is on no list, as a cover's original is", async () => {
       const { rows: unlisted } = await pool.query<{ id: number }>(
-        `select s.id from song_lists.songs s
+        `select s.id from playlist_party.songs s
          where not exists (
-           select 1 from song_lists.list_songs ls
-           join song_lists.lists l on l.id = ls.list_id
+           select 1 from playlist_party.list_songs ls
+           join playlist_party.lists l on l.id = ls.list_id
            where ls.song_id = s.id and l.name = 'The Master List')`,
       );
       const additions = await dashboard.getMasterListAdditions(100_000);
@@ -189,8 +189,8 @@ describe("the dashboard queries, against the real schema and seed data", () => {
       expect(morning?.song.id).toBe(evening?.song.id);
 
       const { rows } = await pool.query<{ name: string }>(
-        `select u.name from song_lists.song_advocates sa
-         join song_lists.users u on u.id = sa.user_id where sa.song_id = $1`,
+        `select u.name from playlist_party.song_advocates sa
+         join playlist_party.users u on u.id = sa.user_id where sa.song_id = $1`,
         [morning?.song.id],
       );
 
