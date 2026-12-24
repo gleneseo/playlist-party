@@ -1,7 +1,7 @@
 "use server";
 
 import { and, count, eq, ne, sql } from "drizzle-orm";
-import { schema } from "@song-lists/db";
+import { schema } from "@playlist-party/db";
 import type { DeleteResult } from "@/lib/actions/delete-result";
 import { getAdminUserId } from "@/lib/auth/admin";
 import { artistDeleteBlocker } from "@/lib/artists/delete-blocker";

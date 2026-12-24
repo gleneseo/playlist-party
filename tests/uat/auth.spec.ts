@@ -259,7 +259,7 @@ test.describe("moving between the two forms and out of the app", () => {
 
     const brand = page
       .getByRole("main")
-      .getByRole("img", { name: "Song Lists" });
+      .getByRole("img", { name: "Playlist Party" });
     await expect(brand).toBeVisible();
     await expect(brand).toHaveJSProperty("complete", true);
     expect(

@@ -23,8 +23,8 @@ describe("the song search documents, kept in step by the database", () => {
   /** The IDs of the songs whose document matches `tsquery`. */
   const matching = async (tsquery: string) => {
     const { rows } = await pool.query<{ song_id: number }>(
-      `select song_id from song_lists.song_search
-       where document @@ to_tsquery('song_lists.song_search', $1)
+      `select song_id from playlist_party.song_search
+       where document @@ to_tsquery('playlist_party.song_search', $1)
        order by song_id`,
       [tsquery],
     );
@@ -34,7 +34,7 @@ describe("the song search documents, kept in step by the database", () => {
 
   const addSong = async (title: string, artist: number) => {
     const { rows } = await pool.query<{ id: number }>(
-      `insert into song_lists.songs (title, artist_id, created_by, updated_by)
+      `insert into playlist_party.songs (title, artist_id, created_by, updated_by)
        values ($1, $2, $3, $3) returning id`,
       [title, artist, al],
     );
@@ -49,7 +49,7 @@ describe("the song search documents, kept in step by the database", () => {
 
   const addArtist = async (name: string) => {
     const { rows } = await pool.query<{ id: number }>(
-      `insert into song_lists.artists (name, created_by, updated_by)
+      `insert into playlist_party.artists (name, created_by, updated_by)
        values ($1, $2, $2) returning id`,
       [name, al],
     );
@@ -64,9 +64,9 @@ describe("the song search documents, kept in step by the database", () => {
 
   it("should have a document for every song the migrations seeded", async () => {
     const { rows } = await pool.query<{ missing: string }>(
-      `select count(*) missing from song_lists.songs s
+      `select count(*) missing from playlist_party.songs s
        where not exists (
-         select 1 from song_lists.song_search d where d.song_id = s.id
+         select 1 from playlist_party.song_search d where d.song_id = s.id
        )`,
     );
 
@@ -81,7 +81,7 @@ describe("the song search documents, kept in step by the database", () => {
     const short = await matching("short");
     const tooShort = await artistId(pool, "Too $hort");
     const { rows } = await pool.query<{ id: number }>(
-      "select id from song_lists.songs where artist_id = $1",
+      "select id from playlist_party.songs where artist_id = $1",
       [tooShort],
     );
 
@@ -121,7 +121,7 @@ describe("the song search documents, kept in step by the database", () => {
     const id = await addSong("Old Name", artist);
 
     await pool.query(
-      "update song_lists.songs set title = 'Fresh Title' where id = $1",
+      "update playlist_party.songs set title = 'Fresh Title' where id = $1",
       [id],
     );
 
@@ -134,11 +134,11 @@ describe("the song search documents, kept in step by the database", () => {
     const id = await addSong("Plain Title", artist);
 
     await pool.query(
-      "update song_lists.songs set bio = 'a lemur appears' where id = $1",
+      "update playlist_party.songs set bio = 'a lemur appears' where id = $1",
       [id],
     );
     await pool.query(
-      `insert into song_lists.song_notes (song_id, body, created_by, updated_by)
+      `insert into playlist_party.song_notes (song_id, body, created_by, updated_by)
        values ($1, 'an armadillo cameo', $2, $2)`,
       [id, al],
     );
@@ -153,7 +153,7 @@ describe("the song search documents, kept in step by the database", () => {
     const id = await addSong("Tusk Song", before);
 
     await pool.query(
-      "update song_lists.songs set artist_id = $2 where id = $1",
+      "update playlist_party.songs set artist_id = $2 where id = $1",
       [id, after],
     );
 
@@ -167,7 +167,7 @@ describe("the song search documents, kept in step by the database", () => {
     const second = await addSong("Ceiling Walk", artist);
 
     await pool.query(
-      "update song_lists.artists set name = 'Iguana Trio' where id = $1",
+      "update playlist_party.artists set name = 'Iguana Trio' where id = $1",
       [artist],
     );
 
@@ -181,21 +181,21 @@ describe("the song search documents, kept in step by the database", () => {
     const id = await addSong("Shoreline", main);
 
     const { rows } = await pool.query<{ id: number }>(
-      `insert into song_lists.song_featured_artists (song_id, artist_id, created_by, updated_by)
+      `insert into playlist_party.song_featured_artists (song_id, artist_id, created_by, updated_by)
        values ($1, $2, $3, $3) returning id`,
       [id, featured, al],
     );
     expect(await matching("plover & shoreline")).toEqual([id]);
 
     await pool.query(
-      "update song_lists.artists set name = 'Sandpiper Kid' where id = $1",
+      "update playlist_party.artists set name = 'Sandpiper Kid' where id = $1",
       [featured],
     );
     expect(await matching("plover")).toEqual([]);
     expect(await matching("sandpiper & heron")).toEqual([id]);
 
     await pool.query(
-      "delete from song_lists.song_featured_artists where id = $1",
+      "delete from playlist_party.song_featured_artists where id = $1",
       [rows[0]?.id],
     );
     expect(await matching("sandpiper")).toEqual([]);
@@ -206,7 +206,7 @@ describe("the song search documents, kept in step by the database", () => {
     const id = await addSong("Night Prowl", artist);
 
     await pool.query(
-      `insert into song_lists.song_metadata
+      `insert into playlist_party.song_metadata
          (song_id, status, source, album_name, details_matched_by, artwork_matched_by, fetched_at, created_by, updated_by)
        values ($1, 'matched', 'itunes', 'Moonlit Fields', 'auto', 'auto', now(), $2, $2)`,
       [id, al],
@@ -214,14 +214,14 @@ describe("the song search documents, kept in step by the database", () => {
     expect(await matching("moonlit & prowl")).toEqual([id]);
 
     await pool.query(
-      "update song_lists.song_metadata set album_name = 'Sunlit Fields' where song_id = $1",
+      "update playlist_party.song_metadata set album_name = 'Sunlit Fields' where song_id = $1",
       [id],
     );
     expect(await matching("moonlit")).toEqual([]);
     expect(await matching("sunlit")).toEqual([id]);
 
     await pool.query(
-      "delete from song_lists.song_metadata where song_id = $1",
+      "delete from playlist_party.song_metadata where song_id = $1",
       [id],
     );
     expect(await matching("sunlit")).toEqual([]);
@@ -231,28 +231,28 @@ describe("the song search documents, kept in step by the database", () => {
     const artist = await addArtist("Ibex Society");
     const id = await addSong("Cliff Edge", artist);
     const advocate = await pool.query<{ id: string }>(
-      `insert into song_lists.users (email, name, created_by, updated_by)
+      `insert into playlist_party.users (email, name, created_by, updated_by)
        values ('zephyrine@example.test', 'Zephyrine', $1, $1) returning id`,
       [al],
     );
     const zephyrine = advocate.rows[0]?.id;
 
     await pool.query(
-      `insert into song_lists.song_advocates (song_id, user_id, created_by, updated_by)
+      `insert into playlist_party.song_advocates (song_id, user_id, created_by, updated_by)
        values ($1, $2, $3, $3)`,
       [id, zephyrine, al],
     );
     expect(await matching("zephyrine & cliff")).toEqual([id]);
 
     await pool.query(
-      "update song_lists.users set name = 'Wilhelmina' where id = $1",
+      "update playlist_party.users set name = 'Wilhelmina' where id = $1",
       [zephyrine],
     );
     expect(await matching("zephyrine")).toEqual([]);
     expect(await matching("wilhelmina")).toEqual([id]);
 
     await pool.query(
-      "delete from song_lists.song_advocates where song_id = $1",
+      "delete from playlist_party.song_advocates where song_id = $1",
       [id],
     );
     expect(await matching("wilhelmina")).toEqual([]);
@@ -264,7 +264,7 @@ describe("the song search documents, kept in step by the database", () => {
     const inTitle = await addSong("Pinecone", await addArtist("Okapi Band"));
 
     const { rows } = await pool.query<{ song_id: number }>(
-      `select song_id from song_lists.song_search, to_tsquery('song_lists.song_search', 'pinecone') q
+      `select song_id from playlist_party.song_search, to_tsquery('playlist_party.song_search', 'pinecone') q
        where document @@ q order by ts_rank_cd(document, q) desc`,
     );
 
@@ -273,8 +273,8 @@ describe("the song search documents, kept in step by the database", () => {
 
   it("should not put productions in the document", async () => {
     const { rows } = await pool.query<{ song_id: number }>(
-      `select sp.song_id from song_lists.song_productions sp
-       join song_lists.productions p on p.id = sp.production_id
+      `select sp.song_id from playlist_party.song_productions sp
+       join playlist_party.productions p on p.id = sp.production_id
        where p.name = 'Heavy Metal' limit 1`,
     );
     const heavyMetalSong = rows[0]?.song_id;
@@ -282,8 +282,8 @@ describe("the song search documents, kept in step by the database", () => {
       title: string;
       artist: string;
     }>(
-      `select s.title, a.name artist from song_lists.songs s
-       join song_lists.artists a on a.id = s.artist_id where s.id = $1`,
+      `select s.title, a.name artist from playlist_party.songs s
+       join playlist_party.artists a on a.id = s.artist_id where s.id = $1`,
       [heavyMetalSong],
     );
     const ownWords = `${titles[0]?.title} ${titles[0]?.artist}`.toLowerCase();
@@ -300,7 +300,7 @@ describe("the song search documents, kept in step by the database", () => {
     const id = await addSong("Highland", artist);
     expect(await matching("highland")).toEqual([id]);
 
-    await pool.query("delete from song_lists.songs where id = $1", [id]);
+    await pool.query("delete from playlist_party.songs where id = $1", [id]);
 
     expect(await matching("highland")).toEqual([]);
   });

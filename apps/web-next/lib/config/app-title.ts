@@ -1,4 +1,4 @@
-const DEFAULT_APP_TITLE = "Song Lists";
+const DEFAULT_APP_TITLE = "Playlist Party";
 
 /** The title to use for the app: the one configured, trimmed, or the default when there is none. */
 function resolveAppTitle(configured: string | undefined): string {

@@ -1,6 +1,6 @@
 -- Seed users
 --
--- Sample data for the song-lists demo.
+-- Sample data for the playlist-party demo.
 --
 -- The System user is the fixed-ID actor behind created_by / updated_by for rows
 -- no person authored. It is its own creator, and it is not loginable (no
@@ -18,14 +18,14 @@
 -- every seeded user in with "sample-password", so it fails if the two drift.
 -- The account's id mirrors what Better Auth writes on sign-up.
 
-INSERT INTO "song_lists"."users" ("id", "email", "email_verified", "name", "first_name", "last_name", "role", "bio", "created_at", "updated_at", "created_by", "updated_by")
+INSERT INTO "playlist_party"."users" ("id", "email", "email_verified", "name", "first_name", "last_name", "role", "bio", "created_at", "updated_at", "created_by", "updated_by")
 SELECT v.id::uuid, v.email, v.email_verified::boolean, v.name, v.first_name, v.last_name, v.role, v.bio, v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid
 FROM (VALUES
 	(0, '00000000-0000-0000-0000-000000000000', 'system@gleneseo.com', 'true', 'System', NULL, NULL, 'admin', NULL, '2026-10-19 10:02:48', '2026-10-19 10:02:48', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000')
 ) AS v(ord, id, email, email_verified, name, first_name, last_name, role, bio, created_at, updated_at, created_by, updated_by)
 ORDER BY v.ord;
 
-INSERT INTO "song_lists"."users" ("id", "email", "email_verified", "name", "first_name", "last_name", "role", "bio", "created_at", "updated_at", "created_by", "updated_by")
+INSERT INTO "playlist_party"."users" ("id", "email", "email_verified", "name", "first_name", "last_name", "role", "bio", "created_at", "updated_at", "created_by", "updated_by")
 SELECT v.id::uuid, v.email, v.email_verified::boolean, v.name, v.first_name, v.last_name, v.role, v.bio, v.created_at::timestamp, v.updated_at::timestamp, v.created_by::uuid, v.updated_by::uuid
 FROM (VALUES
 	(0, 'ffd3684f-2cb1-4f3a-97aa-f7f24b1471ce', 'ryan@seed.gleneseo.com', 'false', 'Ryan', NULL, NULL, 'manager', NULL, '2019-08-16', '2019-08-16', '00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-000000000000'),
@@ -40,7 +40,7 @@ FROM (VALUES
 ) AS v(ord, id, email, email_verified, name, first_name, last_name, role, bio, created_at, updated_at, created_by, updated_by)
 ORDER BY v.ord;
 
-INSERT INTO "song_lists"."accounts" ("account_id", "provider_id", "password", "created_at", "updated_at", "user_id")
+INSERT INTO "playlist_party"."accounts" ("account_id", "provider_id", "password", "created_at", "updated_at", "user_id")
 VALUES
 	('ffd3684f-2cb1-4f3a-97aa-f7f24b1471ce', 'credential', '97dc3296515500466c3d9a0c35f17ddb:f412893ccfefcef90ca9f9eb1e59776c8d75a40913bc7e0f2bdcb63178e3d34325ad10630bf32e3ad35b62c8e9ee942d5078c3542050d125b1e0106a0c477169', '2019-08-16', '2019-08-16', 'ffd3684f-2cb1-4f3a-97aa-f7f24b1471ce'),
 	('8302ae75-1d73-40f2-9aba-817bf75eda25', 'credential', 'bbceb90d1cc03999ee5d7eda18212ce9:7f49eee3468a1a26217dfcd8dc7602bc7fff7e6996b13cce7bc6ac4af39fcdf8270cf5015d3addb3dfafe0633ba3553e91c9a8a2803a8f661a0c94b00e51f6a9', '2019-08-16', '2019-08-16', '8302ae75-1d73-40f2-9aba-817bf75eda25'),

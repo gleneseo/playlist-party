@@ -66,13 +66,13 @@ test.describe("the top bar", () => {
     await expect(page).toHaveURL(/\/dashboard$/);
   });
 
-  test("the app is called Song Lists in the top bar and the tab when no other title is configured", async ({
+  test("the app is called Playlist Party in the top bar and the tab when no other title is configured", async ({
     page,
   }) => {
     await page.goto("/");
 
-    await expect(page).toHaveTitle("Song Lists");
-    await expect(page.locator("nav").getByText("Song Lists")).toBeVisible();
+    await expect(page).toHaveTitle("Playlist Party");
+    await expect(page.locator("nav").getByText("Playlist Party")).toBeVisible();
   });
 
   test("the brand graphic shows beside the app's name in the top bar", async ({
@@ -81,7 +81,7 @@ test.describe("the top bar", () => {
     await page.goto("/");
 
     const brand = page
-      .getByRole("link", { name: "Song Lists" })
+      .getByRole("link", { name: "Playlist Party" })
       .locator('img[src*="gspotdjs"]');
     await expect(brand).toBeVisible();
     await expect(brand).toHaveJSProperty("complete", true);
@@ -94,9 +94,9 @@ test.describe("the top bar", () => {
     const page = await as("user");
 
     await page.goto("/dashboard");
-    await expect(page).toHaveTitle("Dashboard · Song Lists");
+    await expect(page).toHaveTitle("Dashboard · Playlist Party");
     await page.goto("/lists");
-    await expect(page).toHaveTitle("Lists · Song Lists");
+    await expect(page).toHaveTitle("Lists · Playlist Party");
   });
 
   test("the name on the left goes to the dashboard when signed in", async ({
@@ -105,7 +105,7 @@ test.describe("the top bar", () => {
     const page = await as("user");
     await page.goto("/lists");
 
-    await page.getByRole("link", { name: "Song Lists" }).click();
+    await page.getByRole("link", { name: "Playlist Party" }).click();
 
     await expect(page).toHaveURL(/\/dashboard$/);
   });

@@ -79,7 +79,7 @@ const backfillMetadata = Command.make(
   ),
 );
 
-const hello = Command.make("song-lists", { message }, (config) =>
+const hello = Command.make("playlist-party", { message }, (config) =>
   Console.log(`Hello, ${config.message}!`),
 ).pipe(
   Command.withDescription("Greet with the provided message"),

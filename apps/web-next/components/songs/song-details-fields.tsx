@@ -1,6 +1,6 @@
 "use client";
 
-import { artworkUrlAtSize } from "@song-lists/song-metadata/artwork";
+import { artworkUrlAtSize } from "@playlist-party/song-metadata/artwork";
 import { Loader2, Sparkles, WandSparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { findSongDetails } from "@/lib/actions/find-song-details";

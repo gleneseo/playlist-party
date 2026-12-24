@@ -19,7 +19,7 @@ describe("the queries when the catalog has no songs yet", () => {
   beforeAll(async () => {
     ({ pool } = await openAppDatabase());
     // Every song, and with it every list entry, advocate, cover, and link.
-    await pool.query("truncate song_lists.songs cascade");
+    await pool.query("truncate playlist_party.songs cascade");
     dashboard = await import("@/lib/queries/dashboard");
     lists = await import("@/lib/queries/lists");
     songs = await import("@/lib/queries/songs");

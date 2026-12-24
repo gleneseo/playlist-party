@@ -2,7 +2,7 @@ import {
   recordSongMetadata,
   type SongLookup,
   type SongLookupResult,
-} from "@song-lists/song-metadata";
+} from "@playlist-party/song-metadata";
 import type { SongDetailsInput } from "@/lib/songs/song-details-input";
 import type { Pool } from "pg";
 import {
@@ -31,8 +31,8 @@ vi.mock("@/lib/auth/auth", async (importOriginal) => ({
 }));
 
 // Never reaches iTunes or MusicBrainz: the lookup answers whatever the test says it does.
-vi.mock("@song-lists/song-metadata", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@song-lists/song-metadata")>()),
+vi.mock("@playlist-party/song-metadata", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@playlist-party/song-metadata")>()),
   createSongLookup: () => background.lookup,
 }));
 
@@ -96,7 +96,7 @@ describe("looking up and setting a song's album details, down to the database", 
         details_matched_by: string;
         artwork_matched_by: string;
         updated_by: string;
-      }>("select * from song_lists.song_metadata where song_id = $1", [id])
+      }>("select * from playlist_party.song_metadata where song_id = $1", [id])
     ).rows;
 
   const newSong = (title: string, details?: SongDetailsInput) => ({
@@ -151,7 +151,7 @@ describe("looking up and setting a song's album details, down to the database", 
       session.userId = al;
       background.lookup.mockResolvedValue(found);
       const before = await pool.query(
-        "select count(*) from song_lists.song_metadata",
+        "select count(*) from playlist_party.song_metadata",
       );
 
       await expect(
@@ -175,7 +175,7 @@ describe("looking up and setting a song's album details, down to the database", 
         artistName: "Some Band",
       });
       expect(
-        await pool.query("select count(*) from song_lists.song_metadata"),
+        await pool.query("select count(*) from playlist_party.song_metadata"),
       ).toEqual(before);
     });
 
@@ -385,7 +385,7 @@ describe("looking up and setting a song's album details, down to the database", 
       expect(
         (
           await pool.query(
-            "select 1 from song_lists.songs where title = 'Zz Bad Details'",
+            "select 1 from playlist_party.songs where title = 'Zz Bad Details'",
           )
         ).rowCount,
       ).toBe(0);
@@ -420,7 +420,7 @@ describe("looking up and setting a song's album details, down to the database", 
     it("should give the form the details a song shows now", async () => {
       const id = await makeSong("Zz Shows Details");
       await pool.query(
-        `insert into song_lists.song_metadata
+        `insert into playlist_party.song_metadata
            (song_id, status, source, source_track_id, artwork_url, album_name, release_year, details_matched_by, artwork_matched_by, fetched_at, created_by, updated_by)
          values ($1, 'matched', 'itunes', '99', 'https://example.test/a.jpg', 'Shown Album', 1975, 'auto', 'auto', now(), $2, $2)`,
         [id, al],
@@ -440,7 +440,7 @@ describe("looking up and setting a song's album details, down to the database", 
     it("should give the form blanks for what a matched song lacks", async () => {
       const id = await makeSong("Zz Sparse Details");
       await pool.query(
-        `insert into song_lists.song_metadata
+        `insert into playlist_party.song_metadata
            (song_id, status, details_matched_by, artwork_matched_by, fetched_at, created_by, updated_by)
          values ($1, 'matched', 'manual', 'manual', now(), $2, $2)`,
         [id, al],
@@ -459,7 +459,7 @@ describe("looking up and setting a song's album details, down to the database", 
       const none = await makeSong("Zz No Details");
       const missed = await makeSong("Zz Missed Details");
       await pool.query(
-        `insert into song_lists.song_metadata
+        `insert into playlist_party.song_metadata
            (song_id, status, details_matched_by, artwork_matched_by, fetched_at, created_by, updated_by)
          values ($1, 'not_found', 'auto', 'auto', now(), $2, $2)`,
         [missed, al],
@@ -487,7 +487,7 @@ describe("looking up and setting a song's album details, down to the database", 
     it("should replace what a lookup had found, so it isn't replaced in turn", async () => {
       const id = await makeSong("Zz Replaces Details");
       await pool.query(
-        `insert into song_lists.song_metadata
+        `insert into playlist_party.song_metadata
            (song_id, status, source, source_track_id, artwork_url, album_name, release_year, details_matched_by, artwork_matched_by, fetched_at, created_by, updated_by)
          values ($1, 'matched', 'itunes', '99', 'https://example.test/a.jpg', 'Found Album', 1975, 'auto', 'auto', now(), $2, $2)`,
         [id, al],
@@ -594,9 +594,10 @@ describe("looking up and setting a song's album details, down to the database", 
       expect(await rowsOf(id)).toEqual([]);
       expect(
         (
-          await pool.query("select title from song_lists.songs where id = $1", [
-            id,
-          ])
+          await pool.query(
+            "select title from playlist_party.songs where id = $1",
+            [id],
+          )
         ).rows[0],
       ).toEqual({ title: "Zz Refuses Details" });
     });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { largestArtworkUrl } from "@song-lists/song-metadata/artwork";
+import { largestArtworkUrl } from "@playlist-party/song-metadata/artwork";
 import { useRouter } from "next/navigation";
 import { albumLine } from "@/lib/songs/album-line";
 import { LargeSongArtwork } from "@/components/songs/large-song-artwork";

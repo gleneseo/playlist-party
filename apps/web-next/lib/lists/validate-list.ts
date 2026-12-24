@@ -1,6 +1,6 @@
 import { normalizeText } from "@/lib/text/normalize";
 import { parseExtraColumns } from "./extra-columns";
-import type { ListExtraColumn } from "@song-lists/db/list-extra-column";
+import type { ListExtraColumn } from "@playlist-party/db/list-extra-column";
 
 interface ListInput {
   name: string;

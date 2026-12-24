@@ -4,7 +4,7 @@ import {
   SONG_METADATA_STATUS,
   SYSTEM_USER_ID,
   schema,
-} from "@song-lists/db";
+} from "@playlist-party/db";
 import { eq, sql } from "drizzle-orm";
 import type { SongLookupResult } from "./result.js";
 import type { WantedSong } from "./match.js";

@@ -1,3 +1,4 @@
+import packageJson from "../../package.json" with { type: "json" };
 import { describe, expect, it, vi } from "vitest";
 import { createMusicBrainzLookup } from "../../src/musicbrainz.js";
 
@@ -192,7 +193,7 @@ describe("MusicBrainz lookup", () => {
     await lookupWith(fetch)(wanted);
 
     expect(fetch.mock.calls[0]?.[1]?.headers).toEqual({
-      "User-Agent": expect.stringContaining("song-lists") as string,
+      "User-Agent": `playlist-party/${packageJson.version} (music catalog lookup)`,
     });
   });
 

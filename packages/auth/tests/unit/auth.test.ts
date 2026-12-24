@@ -1,8 +1,8 @@
-import { createDb } from "@song-lists/db";
+import { createDb } from "@playlist-party/db";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createAuth } from "../../src/auth.js";
 
-const CONNECTION_STRING = "postgres://user:pass@localhost:5432/song_lists";
+const CONNECTION_STRING = "postgres://user:pass@localhost:5432/playlist_party";
 
 type Pool = ReturnType<typeof createDb>["pool"];
 

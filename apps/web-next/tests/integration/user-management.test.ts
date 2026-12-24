@@ -46,7 +46,7 @@ describe("an admin managing users, through the real Better Auth and database", (
   const row = async (id: string) =>
     (
       await pool.query(
-        "select name, first_name, last_name, email, role, bio, deactivated_at, updated_by from song_lists.users where id = $1",
+        "select name, first_name, last_name, email, role, bio, deactivated_at, updated_by from playlist_party.users where id = $1",
         [id],
       )
     ).rows[0];
@@ -55,7 +55,7 @@ describe("an admin managing users, through the real Better Auth and database", (
     Number(
       (
         await pool.query<{ n: string }>(
-          "select count(*) n from song_lists.sessions where user_id = $1",
+          "select count(*) n from playlist_party.sessions where user_id = $1",
           [id],
         )
       ).rows[0]?.n,
@@ -413,7 +413,7 @@ describe("an admin managing users, through the real Better Auth and database", (
     it("should say so for a user who doesn't sign in with a password", async () => {
       session.userId = al;
       const { rows } = await pool.query<{ id: string }>(
-        "insert into song_lists.users (email, name, created_by, updated_by) values ('zz.nopass@example.com', 'Zz No Password', $1, $1) returning id",
+        "insert into playlist_party.users (email, name, created_by, updated_by) values ('zz.nopass@example.com', 'Zz No Password', $1, $1) returning id",
         [al],
       );
       const id = rows[0]?.id as string;

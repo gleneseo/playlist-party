@@ -1,17 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const CONNECTION_STRING = "postgres://user:pass@localhost:5432/song_lists";
+const CONNECTION_STRING = "postgres://user:pass@localhost:5432/playlist_party";
 
 describe("client", () => {
   beforeEach(() => {
     vi.resetModules();
-    globalThis.songListsDb = undefined;
+    globalThis.playlistPartyDb = undefined;
   });
 
   afterEach(async () => {
     vi.unstubAllEnvs();
-    await globalThis.songListsDb?.$client.end();
-    globalThis.songListsDb = undefined;
+    await globalThis.playlistPartyDb?.$client.end();
+    globalThis.playlistPartyDb = undefined;
   });
 
   it("should require a database URL environment variable", async () => {

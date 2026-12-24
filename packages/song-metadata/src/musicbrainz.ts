@@ -1,4 +1,5 @@
-import { SONG_METADATA_SOURCE, SONG_METADATA_STATUS } from "@song-lists/db";
+import packageJson from "../package.json" with { type: "json" };
+import { SONG_METADATA_SOURCE, SONG_METADATA_STATUS } from "@playlist-party/db";
 import type { SongLookupResult } from "./result.js";
 import {
   chooseMatch,
@@ -44,7 +45,9 @@ const MAX_COVER_CHECKS = 3;
 const MAX_YEAR_CHECKS = 6;
 
 /** MusicBrainz turns away callers that don't say who they are. */
-const HEADERS = { "User-Agent": "song-lists/1.0 (music catalog lookup)" };
+const HEADERS = {
+  "User-Agent": `playlist-party/${packageJson.version} (music catalog lookup)`,
+};
 
 /** Types that make a release something other than the song's own record. */
 const EXCLUDED_SECONDARY_TYPES = new Set([

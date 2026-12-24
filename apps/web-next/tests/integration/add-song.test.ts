@@ -40,12 +40,12 @@ describe("adding a song, from the form's action down to the database", () => {
     cliff = await userId(pool, "Cliff");
     masterId = (
       await pool.query<{ id: number }>(
-        "select id from song_lists.lists where name = 'The Master List'",
+        "select id from playlist_party.lists where name = 'The Master List'",
       )
     ).rows[0]?.id as number;
     filmTypeId = (
       await pool.query<{ id: number }>(
-        "select id from song_lists.production_types where name = 'Film'",
+        "select id from playlist_party.production_types where name = 'Film'",
       )
     ).rows[0]?.id as number;
   });
@@ -58,9 +58,11 @@ describe("adding a song, from the form's action down to the database", () => {
     Number((await pool.query<{ n: string }>(sql, params)).rows[0]?.n);
 
   const totals = async () => ({
-    songs: await count("select count(*) n from song_lists.songs"),
-    artists: await count("select count(*) n from song_lists.artists"),
-    productions: await count("select count(*) n from song_lists.productions"),
+    songs: await count("select count(*) n from playlist_party.songs"),
+    artists: await count("select count(*) n from playlist_party.artists"),
+    productions: await count(
+      "select count(*) n from playlist_party.productions",
+    ),
   });
 
   const input = (overrides: Partial<CreateInput>): CreateInput => ({
@@ -127,7 +129,7 @@ describe("adding a song, from the form's action down to the database", () => {
       const song = (
         await pool.query(
           `select s.title, s.bio, s.created_by, s.updated_by, a.name artist
-           from song_lists.songs s join song_lists.artists a on a.id = s.artist_id
+           from playlist_party.songs s join playlist_party.artists a on a.id = s.artist_id
            where s.id = $1`,
           [result.songId],
         )
@@ -144,15 +146,15 @@ describe("adding a song, from the form's action down to the database", () => {
       expect(
         (
           await pool.query(
-            `select n.body, n.created_by from song_lists.song_notes n where n.song_id = $1`,
+            `select n.body, n.created_by from playlist_party.song_notes n where n.song_id = $1`,
             [result.songId],
           )
         ).rows,
       ).toEqual([{ body: "Great live.", created_by: al }]);
 
       const featured = await pool.query(
-        `select a.name from song_lists.song_featured_artists f
-         join song_lists.artists a on a.id = f.artist_id where f.song_id = $1`,
+        `select a.name from playlist_party.song_featured_artists f
+         join playlist_party.artists a on a.id = f.artist_id where f.song_id = $1`,
         [result.songId],
       );
       expect(featured.rows.map((row) => row.name).toSorted()).toEqual([
@@ -161,8 +163,8 @@ describe("adding a song, from the form's action down to the database", () => {
       ]);
 
       const production = await pool.query(
-        `select p.name, p.release_year, p.created_by from song_lists.song_productions sp
-         join song_lists.productions p on p.id = sp.production_id where sp.song_id = $1`,
+        `select p.name, p.release_year, p.created_by from playlist_party.song_productions sp
+         join playlist_party.productions p on p.id = sp.production_id where sp.song_id = $1`,
         [result.songId],
       );
       expect(production.rows).toEqual([
@@ -170,9 +172,9 @@ describe("adding a song, from the form's action down to the database", () => {
       ]);
 
       const original = await pool.query(
-        `select o.title, a.name artist from song_lists.song_covers c
-         join song_lists.songs o on o.id = c.original_song_id
-         join song_lists.artists a on a.id = o.artist_id where c.song_id = $1`,
+        `select o.title, a.name artist from playlist_party.song_covers c
+         join playlist_party.songs o on o.id = c.original_song_id
+         join playlist_party.artists a on a.id = o.artist_id where c.song_id = $1`,
         [result.songId],
       );
       expect(original.rows).toEqual([
@@ -181,7 +183,7 @@ describe("adding a song, from the form's action down to the database", () => {
 
       expect(
         await count(
-          "select count(*) n from song_lists.list_songs where song_id = $1 and list_id = $2 and created_by = $3",
+          "select count(*) n from playlist_party.list_songs where song_id = $1 and list_id = $2 and created_by = $3",
           [result.songId, masterId, al],
         ),
       ).toBe(1);
@@ -202,7 +204,7 @@ describe("adding a song, from the form's action down to the database", () => {
       }
 
       const advocates = await pool.query<{ user_id: string }>(
-        "select user_id from song_lists.song_advocates where song_id = $1",
+        "select user_id from playlist_party.song_advocates where song_id = $1",
         [result.songId],
       );
 
@@ -230,7 +232,7 @@ describe("adding a song, from the form's action down to the database", () => {
       expect(result.status).toBe("created");
       expect(
         await count(
-          "select count(*) n from song_lists.artists where name = 'Zz Twice Named'",
+          "select count(*) n from playlist_party.artists where name = 'Zz Twice Named'",
         ),
       ).toBe(1);
     });
@@ -258,7 +260,7 @@ describe("adding a song, from the form's action down to the database", () => {
 
       expect(
         await count(
-          "select count(*) n from song_lists.song_covers where song_id = $1 and original_song_id = $2",
+          "select count(*) n from playlist_party.song_covers where song_id = $1 and original_song_id = $2",
           [result.songId, original],
         ),
       ).toBe(1);
@@ -351,7 +353,7 @@ describe("adding a song, from the form's action down to the database", () => {
       expect(waved.status).toBe("created");
       expect(
         await count(
-          "select count(*) n from song_lists.artists where name = 'the zz pogues'",
+          "select count(*) n from playlist_party.artists where name = 'the zz pogues'",
         ),
       ).toBe(1);
     });
@@ -411,7 +413,7 @@ describe("adding a song, from the form's action down to the database", () => {
       expect(await totals()).toEqual(before);
       expect(
         await count(
-          "select count(*) n from song_lists.artists where name = 'Zz Rolled Back Band'",
+          "select count(*) n from playlist_party.artists where name = 'Zz Rolled Back Band'",
         ),
       ).toBe(0);
     });

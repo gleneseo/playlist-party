@@ -1,7 +1,7 @@
 "use server";
 
 import { and, eq, ne, sql } from "drizzle-orm";
-import { schema, SYSTEM_USER_ID, USER_ROLE } from "@song-lists/db";
+import { schema, SYSTEM_USER_ID, USER_ROLE } from "@playlist-party/db";
 import { getAdminUserId } from "@/lib/auth/admin";
 import { db } from "@/lib/queries/client";
 import {

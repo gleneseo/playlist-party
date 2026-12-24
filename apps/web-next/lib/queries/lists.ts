@@ -9,8 +9,8 @@ import {
   or,
   sql,
 } from "drizzle-orm";
-import { schema } from "@song-lists/db";
-import type { ListExtraColumn } from "@song-lists/db/list-extra-column";
+import { schema } from "@playlist-party/db";
+import type { ListExtraColumn } from "@playlist-party/db/list-extra-column";
 import { parseExtraColumns, showsProductions } from "@/lib/lists/extra-columns";
 import type { ListView } from "@/lib/lists/list-view";
 import { prefixTsQuery, SONG_SEARCH_CONFIG } from "@/lib/search/prefix-tsquery";

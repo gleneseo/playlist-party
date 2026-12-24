@@ -1,6 +1,6 @@
 "use server";
 
-import { schema, USER_ROLE } from "@song-lists/db";
+import { schema, USER_ROLE } from "@playlist-party/db";
 import { getSession } from "@/lib/auth/auth";
 import { db } from "@/lib/queries/client";
 import { getUserAccess } from "@/lib/queries/users";

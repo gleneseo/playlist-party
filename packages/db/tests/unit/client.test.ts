@@ -2,7 +2,7 @@ import { Pool } from "pg";
 import { afterEach, describe, expect, it } from "vitest";
 import { createDb } from "../../src/client.js";
 
-const CONNECTION_STRING = "postgres://user:pass@localhost:5432/song_lists";
+const CONNECTION_STRING = "postgres://user:pass@localhost:5432/playlist_party";
 
 describe("client", () => {
   const openPools: Pool[] = [];

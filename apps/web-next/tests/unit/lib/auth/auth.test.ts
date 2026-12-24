@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const CONNECTION_STRING = "postgres://user:pass@localhost:5432/song_lists";
+const CONNECTION_STRING = "postgres://user:pass@localhost:5432/playlist_party";
 
 vi.mock("next/headers", () => ({
   headers: vi.fn(async () => new Headers()),
@@ -9,7 +9,7 @@ vi.mock("next/headers", () => ({
 describe("auth", () => {
   beforeEach(() => {
     vi.resetModules();
-    globalThis.songListsDb = undefined;
+    globalThis.playlistPartyDb = undefined;
     vi.stubEnv("DATABASE_URL", CONNECTION_STRING);
     vi.stubEnv("BETTER_AUTH_SECRET", "test-secret-used-only-in-unit-tests");
     vi.stubEnv("BETTER_AUTH_URL", "http://localhost:3000");
@@ -17,8 +17,8 @@ describe("auth", () => {
 
   afterEach(async () => {
     vi.unstubAllEnvs();
-    await globalThis.songListsDb?.$client.end();
-    globalThis.songListsDb = undefined;
+    await globalThis.playlistPartyDb?.$client.end();
+    globalThis.playlistPartyDb = undefined;
   });
 
   it("should build a Better Auth instance bound to the app's shared database", async () => {

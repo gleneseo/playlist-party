@@ -3,23 +3,23 @@ import {
   SONG_METADATA_SOURCE,
   SONG_METADATA_STATUS,
   schema,
-} from "@song-lists/db";
+} from "@playlist-party/db";
 import {
   createSongLookup,
   type SongLookupResult,
   type WantedSong,
-} from "@song-lists/song-metadata";
+} from "@playlist-party/song-metadata";
 import type { CleanSongDetails } from "@/lib/songs/song-details-input";
 import { db } from "./client";
 
 declare global {
-  var songListsLookup: ReturnType<typeof createSongLookup> | undefined;
+  var playlistPartyLookup: ReturnType<typeof createSongLookup> | undefined;
 }
 
 // Shared so every lookup counts against the same request allowance; cached on
 // `global` for the same reason the database client is (see ./client).
-const lookup = global.songListsLookup ?? createSongLookup();
-global.songListsLookup = lookup;
+const lookup = global.playlistPartyLookup ?? createSongLookup();
+global.playlistPartyLookup = lookup;
 
 /** How long the stand-in lookup takes to answer. */
 const STUB_LOOKUP_MS = 800;

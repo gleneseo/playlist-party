@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
  *
  * Node tools (drizzle-kit, tsx) only auto-load a `.env` from their own
  * working directory, which is `packages/db` when a script runs via
- * `npm run <script> -w @song-lists/db`. Walking up lets the single
+ * `npm run <script> -w @playlist-party/db`. Walking up lets the single
  * repo-root `.env` keep working. Returns the path it loaded, or `undefined`
  * if loading was skipped or no `.env` was found
  */

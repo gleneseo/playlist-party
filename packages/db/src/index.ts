@@ -1,5 +1,5 @@
-export * from "./schema/song-lists.js";
-export * as schema from "./schema/song-lists.js";
+export * from "./schema/playlist-party.js";
+export * as schema from "./schema/playlist-party.js";
 export { createDb } from "./client.js";
 export type { CreateDbOptions, Database } from "./client.js";
 export { LIST_EXTRA_COLUMN, ListExtraColumn } from "./list-extra-column.js";

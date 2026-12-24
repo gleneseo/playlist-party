@@ -1,4 +1,4 @@
-import { SONG_METADATA_SOURCE, SONG_METADATA_STATUS } from "@song-lists/db";
+import { SONG_METADATA_SOURCE, SONG_METADATA_STATUS } from "@playlist-party/db";
 import { cleanAlbumName, hasEditionNote, tidyAlbumName } from "./album-name.js";
 import { createItunesLookup, ITUNES_MIN_INTERVAL_MS } from "./itunes.js";
 import type { WantedSong } from "./match.js";

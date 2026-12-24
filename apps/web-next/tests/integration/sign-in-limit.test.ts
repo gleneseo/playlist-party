@@ -8,7 +8,7 @@ describe("the sign-in limit, kept in the database", () => {
 
   beforeAll(async () => {
     ({ pool } = await openAppDatabase());
-    const { createAuth, authConfig } = await import("@song-lists/auth");
+    const { createAuth, authConfig } = await import("@playlist-party/auth");
     const { db } = await import("@/lib/queries/client");
     // Better Auth only limits requests in production; switch it on here.
     const auth = createAuth(db, {
@@ -48,7 +48,7 @@ describe("the sign-in limit, kept in the database", () => {
 
     expect(statuses.at(-1)).toBe(429);
     const { rows } = await pool.query<{ count: number }>(
-      "select count from song_lists.rate_limits where key like '203.0.113.7%'",
+      "select count from playlist_party.rate_limits where key like '203.0.113.7%'",
     );
     expect(rows.length).toBeGreaterThan(0);
   });

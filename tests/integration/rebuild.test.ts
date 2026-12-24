@@ -1,6 +1,6 @@
-import { createAuth } from "@song-lists/auth";
-import { createDb, schema } from "@song-lists/db";
-import { rebuildDatabase, resetDatabase } from "@song-lists/db/rebuild";
+import { createAuth } from "@playlist-party/auth";
+import { createDb, schema } from "@playlist-party/db";
+import { rebuildDatabase, resetDatabase } from "@playlist-party/db/rebuild";
 import { count, eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
 import { createIsolatedDatabase } from "./support/isolated-database.js";

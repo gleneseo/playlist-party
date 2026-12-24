@@ -1,6 +1,6 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
-import * as schema from "./schema/song-lists.js";
+import * as schema from "./schema/playlist-party.js";
 
 /**
  * Options for {@link createDb}.

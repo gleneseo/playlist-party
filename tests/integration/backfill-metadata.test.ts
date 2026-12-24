@@ -1,11 +1,11 @@
-import { createDb, schema, SYSTEM_USER_ID } from "@song-lists/db";
+import { createDb, schema, SYSTEM_USER_ID } from "@playlist-party/db";
 import {
   backfillSongMetadata,
   findSongsToBackfill,
   listSongMetadataReport,
   recordSongMetadata,
   type SongLookup,
-} from "@song-lists/song-metadata";
+} from "@playlist-party/song-metadata";
 import { eq, inArray } from "drizzle-orm";
 import type { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, inject, it, vi } from "vitest";
@@ -33,7 +33,7 @@ describe("looking songs up and keeping the results, in the database", () => {
     }));
     songIds = (
       await pool.query<{ id: number }>(
-        "select id from song_lists.songs order by id",
+        "select id from playlist_party.songs order by id",
       )
     ).rows.map((row) => row.id);
   });
@@ -547,7 +547,7 @@ describe("looking songs up and keeping the results, in the database", () => {
     it("should list every song with its artist and how its lookup went", async () => {
       const [first, second] = songIds as [number, number];
 
-      await pool.query("delete from song_lists.song_metadata");
+      await pool.query("delete from playlist_party.song_metadata");
       await recordSongMetadata(
         { db, lookup: () => Promise.resolve(found) },
         second,
@@ -556,7 +556,7 @@ describe("looking songs up and keeping the results, in the database", () => {
       const rows = await listSongMetadataReport(db);
 
       const { rows: counted } = await pool.query<{ total: string }>(
-        "select count(*) as total from song_lists.songs",
+        "select count(*) as total from playlist_party.songs",
       );
 
       expect(rows).toHaveLength(Number(counted[0]?.total));

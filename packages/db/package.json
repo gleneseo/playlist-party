@@ -1,6 +1,6 @@
 {
-  "name": "@song-lists/db",
-  "version": "1.0.0",
+  "name": "@playlist-party/db",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "exports": {

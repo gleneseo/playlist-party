@@ -1,7 +1,7 @@
 import { hashPassword } from "@better-auth/utils/password";
 import { eq } from "drizzle-orm";
 import type { Database } from "./client.js";
-import { accounts, sessions, users } from "./schema/song-lists.js";
+import { accounts, sessions, users } from "./schema/playlist-party.js";
 
 /** The shortest password suffix `hardenPasswords` accepts */
 const MIN_SUFFIX_LENGTH = 7;

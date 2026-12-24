@@ -7,7 +7,7 @@ import {
 } from "../../src/seed-art.js";
 
 const songsSql = `
-INSERT INTO "song_lists"."songs" ("resource_id", "title")
+INSERT INTO "playlist_party"."songs" ("resource_id", "title")
 SELECT 1
 FROM (VALUES
 	(0, '11111111-1111-1111-1111-111111111111', 'Plain Song', NULL, '2020-01-01'),
@@ -16,13 +16,13 @@ FROM (VALUES
 `;
 
 const detailsSql = `
-INSERT INTO "song_lists"."song_featured_artists" ("resource_id")
+INSERT INTO "playlist_party"."song_featured_artists" ("resource_id")
 SELECT 1
 FROM (VALUES
 	(0, '99999999-9999-9999-9999-999999999999', '2020-01-01', '11111111-1111-1111-1111-111111111111')
 ) AS v(ord, resource_id, created_at, song);
 
-INSERT INTO "song_lists"."song_metadata" ("resource_id", "status")
+INSERT INTO "playlist_party"."song_metadata" ("resource_id", "status")
 SELECT 1
 FROM (VALUES
 	(0, '33333333-3333-3333-3333-333333333333', 'matched', 'itunes', '123', 'https://is1-ssl.mzstatic.com/image/thumb/a/b/c/x.jpg/100x100bb.jpg', 'It''s An Album', '1990', 'auto', 'auto', '2026-10-23 10:47:17.525', '22222222-2222-2222-2222-222222222222'),

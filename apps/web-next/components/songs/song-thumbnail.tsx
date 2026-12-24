@@ -1,5 +1,5 @@
 import { Music } from "lucide-react";
-import { artworkUrlAtSize } from "@song-lists/song-metadata/artwork";
+import { artworkUrlAtSize } from "@playlist-party/song-metadata/artwork";
 import { SongArtwork } from "@/components/songs/song-artwork";
 import type { Song } from "@/lib/queries/songs";
 import { songArtworkUrl } from "@/lib/songs/song-artwork-url";

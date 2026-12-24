@@ -1,7 +1,7 @@
 import { Socket } from "node:net";
-import { createAuth } from "@song-lists/auth";
-import { createDb, schema } from "@song-lists/db";
-import { runMigrations } from "@song-lists/db/migrate";
+import { createAuth } from "@playlist-party/auth";
+import { createDb, schema } from "@playlist-party/db";
+import { runMigrations } from "@playlist-party/db/migrate";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
 
@@ -69,7 +69,7 @@ describe("database integration", () => {
 
   it("should apply every migration and create the expected tables", async () => {
     const { rows } = await pool.query<{ table_name: string }>(
-      `select table_name from information_schema.tables where table_schema = 'song_lists' order by table_name`,
+      `select table_name from information_schema.tables where table_schema = 'playlist_party' order by table_name`,
     );
 
     expect(rows.map((row) => row.table_name)).toEqual([

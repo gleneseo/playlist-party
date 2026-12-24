@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createDb, schema } from "@song-lists/db";
-import { migrationsFolder } from "@song-lists/db/migrate";
+import { createDb, schema } from "@playlist-party/db";
+import { migrationsFolder } from "@playlist-party/db/migrate";
 import { getTableName, is } from "drizzle-orm";
 import { getTableConfig, PgTable } from "drizzle-orm/pg-core";
 import type { Pool } from "pg";
@@ -38,14 +38,14 @@ describe("the Drizzle schema and the migrations, which must describe the same da
     (
       await pool.query<{ column_name: string; is_nullable: string }>(
         `select column_name, is_nullable from information_schema.columns
-         where table_schema = 'song_lists' and table_name = $1`,
+         where table_schema = 'playlist_party' and table_name = $1`,
         [table],
       )
     ).rows;
 
   it("should have a table in the database for every table the schema declares, and no others", async () => {
     const { rows } = await pool.query<{ table_name: string }>(
-      "select table_name from information_schema.tables where table_schema = 'song_lists'",
+      "select table_name from information_schema.tables where table_schema = 'playlist_party'",
     );
 
     expect(rows.map((row) => row.table_name).toSorted()).toEqual(
@@ -78,7 +78,7 @@ describe("the Drizzle schema and the migrations, which must describe the same da
         `select count(*) n from pg_constraint c
          join pg_class t on t.oid = c.conrelid
          join pg_namespace s on s.oid = t.relnamespace
-         where c.contype = 'f' and s.nspname = 'song_lists' and t.relname = $1`,
+         where c.contype = 'f' and s.nspname = 'playlist_party' and t.relname = $1`,
         [name],
       );
 

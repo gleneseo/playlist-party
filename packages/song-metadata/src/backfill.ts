@@ -1,4 +1,8 @@
-import { type Database, SONG_METADATA_STATUS, schema } from "@song-lists/db";
+import {
+  type Database,
+  SONG_METADATA_STATUS,
+  schema,
+} from "@playlist-party/db";
 import { asc, eq, inArray, isNull, or } from "drizzle-orm";
 import {
   recordSongMetadata,

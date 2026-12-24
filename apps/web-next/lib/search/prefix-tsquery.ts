@@ -1,7 +1,7 @@
 import { readSymbols } from "@/lib/text/read-symbols";
 
 /** The name of the text search configuration the `song_search` documents are built with. */
-const SONG_SEARCH_CONFIG = "song_lists.song_search";
+const SONG_SEARCH_CONFIG = "playlist_party.song_search";
 
 /**
  * A `to_tsquery` string for what someone has typed so far: every word must

@@ -1,4 +1,4 @@
-# song-lists
+# playlist-party
 
 Songs and lists
 
@@ -6,7 +6,7 @@ Songs and lists
 
 - Node.js `>=26.15.1 <27`
 - npm `^12.2.3`
-- A running Docker daemon — required by the integration tests, and therefore by `npm test`, `npm run test:coverage`, and `npm run build`. See [Testing](#testing). Building an app's Docker image (e.g. `npm run docker:build -w @song-lists/cli`) also needs one.
+- A running Docker daemon — required by the integration tests, and therefore by `npm test`, `npm run test:coverage`, and `npm run build`. See [Testing](#testing). Building an app's Docker image (e.g. `npm run docker:build -w @playlist-party/cli`) also needs one.
 
 ## Getting started
 
@@ -18,18 +18,18 @@ npm install
 
 This repository is an [npm workspaces](https://docs.npmjs.com/cli/using-npm/workspaces) monorepo. Shared libraries live in `packages/*`; deployable applications live in `apps/*`.
 
-| Path            | Package                | Role                                                      |
-| --------------- | ---------------------- | --------------------------------------------------------- |
-| `packages/db`   | `@song-lists/db`       | Drizzle schema, the `createDb` factory, and `migrations/` |
-| `packages/auth` | `@song-lists/auth`     | Better Auth's `createAuth` factory over `@song-lists/db`  |
-| `apps/cli`      | `@song-lists/cli`      | The Effect CLI and its Docker image                       |
-| `apps/web-next` | `@song-lists/web-next` | The Next.js frontend                                      |
+| Path            | Package                    | Role                                                         |
+| --------------- | -------------------------- | ------------------------------------------------------------ |
+| `packages/db`   | `@playlist-party/db`       | Drizzle schema, the `createDb` factory, and `migrations/`    |
+| `packages/auth` | `@playlist-party/auth`     | Better Auth's `createAuth` factory over `@playlist-party/db` |
+| `apps/cli`      | `@playlist-party/cli`      | The Effect CLI and its Docker image                          |
+| `apps/web-next` | `@playlist-party/web-next` | The Next.js frontend                                         |
 
-Internal packages point their `exports` at TypeScript source, so nothing needs a build step before tests or `tsx` can run. `npm run build:tsc` runs `tsc -b` over the whole project graph for type-checking. Target one workspace with `-w`, e.g. `npm run test:unit -w @song-lists/db`.
+Internal packages point their `exports` at TypeScript source, so nothing needs a build step before tests or `tsx` can run. `npm run build:tsc` runs `tsc -b` over the whole project graph for type-checking. Target one workspace with `-w`, e.g. `npm run test:unit -w @playlist-party/db`.
 
 Web frontends are named `apps/web-<stack>` (e.g. `apps/web-next`, with `apps/web-htmx` planned) rather than a single `apps/web`, since more than one is expected to exist side by side. Each keeps its own `tsconfig.json` and `eslint.config.mjs` instead of the shared ones — see [AGENTS.md](./AGENTS.md#why-nextjs-apps-opt-out-of-the-shared-tsconfigeslint-config) for why.
 
-### `@song-lists/web-next`
+### `@playlist-party/web-next`
 
 A single page that lists every song in the catalog and lets you narrow it by typing — no auth, no other routes yet. Next.js 16 (App Router), Tailwind v4, and shadcn's "base-nova" style.
 
@@ -37,10 +37,10 @@ A single page that lists every song in the catalog and lets you narrow it by typ
 docker compose up -d               # if it isn't already running
 cp apps/web-next/.env.example apps/web-next/.env.local
 DATABASE_URL="postgres://postgres:postgres@localhost:5432/default" npm run db:migrate
-npm run dev -w @song-lists/web-next
+npm run dev -w @playlist-party/web-next
 ```
 
-Open [http://localhost:3000](http://localhost:3000). `npm run build -w @song-lists/web-next` / `npm run start -w @song-lists/web-next` build and run it for production; neither is part of the root `npm run build`, which stays independent of a live database.
+Open [http://localhost:3000](http://localhost:3000). `npm run build -w @playlist-party/web-next` / `npm run start -w @playlist-party/web-next` build and run it for production; neither is part of the root `npm run build`, which stays independent of a live database.
 
 ### Song art and album lookups
 
@@ -49,9 +49,9 @@ A song's details show its album art, album, year, and a YouTube link. The art, a
 The seed data ships with the results already in (`0004_seed_song_details.sql`), so a fresh `npm run db:reset` needs no lookup. Use the `backfill-metadata` command to look up songs that have none, such as songs added in bulk since:
 
 ```sh
-npm start -w @song-lists/cli -- backfill-metadata --dry-run       # how many songs, and about how long
-npm start -w @song-lists/cli -- backfill-metadata                 # look them up
-npm start -w @song-lists/cli -- backfill-metadata --report results.csv
+npm start -w @playlist-party/cli -- backfill-metadata --dry-run       # how many songs, and about how long
+npm start -w @playlist-party/cli -- backfill-metadata                 # look them up
+npm start -w @playlist-party/cli -- backfill-metadata --report results.csv
 ```
 
 | Option              | Description                                                                                          |
@@ -82,7 +82,7 @@ Run these from the repository root.
 | `npm run prettier:check`   | Check formatting.                                                                                                                                    |
 | `npm run prettier:write`   | Apply formatting.                                                                                                                                    |
 | `npm run clean`            | Remove build and coverage output from every workspace.                                                                                               |
-| `npm run db:generate`      | Generate migrations from the schema (delegates to `@song-lists/db`; needs `DATABASE_URL`).                                                           |
+| `npm run db:generate`      | Generate migrations from the schema (delegates to `@playlist-party/db`; needs `DATABASE_URL`).                                                       |
 | `npm run db:migrate`       | Apply pending migrations to the database at `DATABASE_URL`. Idempotent — already-applied migrations are skipped, edits to them included.             |
 | `npm run db:reset`         | **Destructive.** Drop the app schema and re-apply every migration, leaving only migration data. Localhost only.                                      |
 | `npm run db:harden`        | Replace the shared seed password on a deployed database (see [The deployed database](#the-deployed-database)). Not localhost.                        |
@@ -90,7 +90,7 @@ Run these from the repository root.
 | `npm run db:docs`          | Regenerate `packages/db/docs/schema.md` from the schema.                                                                                             |
 | `npm run db:studio`        | Open Drizzle Studio in the browser, on this machine only, for the database at `DATABASE_URL`. It can edit rows.                                      |
 
-Each app owns its own Docker scripts, e.g. `npm run docker:build -w @song-lists/cli`.
+Each app owns its own Docker scripts, e.g. `npm run docker:build -w @playlist-party/cli`.
 
 ## Testing
 
@@ -171,30 +171,30 @@ The live app may show errors for the few seconds a rebuild takes.
 
 Each app carries its own `Dockerfile`. The build context is the repository root so the workspace install resolves, and `npm run build` does **not** build any image — that is a per-app step.
 
-### `@song-lists/cli`
+### `@playlist-party/cli`
 
 `apps/cli/Dockerfile` compiles TypeScript in a build stage, installs production-only dependencies in a separate stage, then assembles a minimal runtime image that runs as the non-root `node` user. `ENTRYPOINT` runs `node dist/index.js`, so any arguments passed to `docker run` after the image name are forwarded to the CLI rather than replacing the entrypoint.
 
 ```sh
-npm run docker:build -w @song-lists/cli
+npm run docker:build -w @playlist-party/cli
 ```
 
 which is equivalent to:
 
 ```sh
-docker build . --file apps/cli/Dockerfile --tag song-lists:latest
+docker build . --file apps/cli/Dockerfile --tag playlist-party:latest
 ```
 
 Run it:
 
 ```sh
-npm run docker:run -w @song-lists/cli
+npm run docker:run -w @playlist-party/cli
 ```
 
 Pass CLI arguments after the image name, e.g. to run the `echo` subcommand:
 
 ```sh
-docker run --rm song-lists:latest echo foobar
+docker run --rm playlist-party:latest echo foobar
 ```
 
 ## Docker Compose
@@ -230,7 +230,7 @@ Data is persisted to `.data/postgres` and `.data/redis` on the host, so it survi
 
 Once Postgres is up, apply the schema (and its seed data) with `npm run db:migrate`. Drizzle records each applied migration in a `drizzle.__drizzle_migrations` table, making it idempotent — re-running it once everything is applied is a no-op, so it's safe to run any time, not just on a fresh database. It only applies migration files newer than the last one it recorded, though, so an edit to a migration that already ran (such as new seed rows) never reaches that database; `npm run db:reset` does.
 
-This is entirely separate from the integration tests: they start their own throwaway Postgres via Testcontainers on a random port (see [Testing](#testing)), migrate it from scratch, and tear it down afterward. Running the test suite never touches — and never refreshes — the docker-compose database that `@song-lists/web-next` and local tooling read from.
+This is entirely separate from the integration tests: they start their own throwaway Postgres via Testcontainers on a random port (see [Testing](#testing)), migrate it from scratch, and tear it down afterward. Running the test suite never touches — and never refreshes — the docker-compose database that `@playlist-party/web-next` and local tooling read from.
 
 ## Commit messages
 

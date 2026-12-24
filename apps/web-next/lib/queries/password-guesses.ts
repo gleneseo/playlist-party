@@ -1,5 +1,5 @@
 import { and, eq, gt, lte } from "drizzle-orm";
-import { schema } from "@song-lists/db";
+import { schema } from "@playlist-party/db";
 import { WINDOW_MS } from "@/lib/auth/password-guess-limit";
 import { db } from "./client";
 

@@ -389,10 +389,10 @@ test.describe("deactivating a person", () => {
     const admin = await as("admin");
     await withDatabase(async (pool) => {
       const { rows } = await pool.query<{ id: number }>(
-        "select id from song_lists.songs order by id limit 1",
+        "select id from playlist_party.songs order by id limit 1",
       );
       await pool.query(
-        "insert into song_lists.song_advocates (song_id, user_id, created_by, updated_by) values ($1, $2, $2, $2)",
+        "insert into playlist_party.song_advocates (song_id, user_id, created_by, updated_by) values ($1, $2, $2, $2)",
         [rows[0]?.id, person.id],
       );
     });
@@ -408,7 +408,7 @@ test.describe("deactivating a person", () => {
 
     await withDatabase(async (pool) => {
       const { rows } = await pool.query<{ n: string }>(
-        "select count(*) n from song_lists.song_advocates where user_id = $1",
+        "select count(*) n from playlist_party.song_advocates where user_id = $1",
         [person.id],
       );
       expect(rows[0]?.n).toBe("1");

@@ -11,9 +11,9 @@ describe("app-title", () => {
   });
 
   it.each([undefined, "", "   "])(
-    "should fall back to Song Lists when the title is %j",
+    "should fall back to Playlist Party when the title is %j",
     (configured) => {
-      expect(resolveAppTitle(configured)).toBe("Song Lists");
+      expect(resolveAppTitle(configured)).toBe("Playlist Party");
     },
   );
 });

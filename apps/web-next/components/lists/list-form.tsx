@@ -2,7 +2,7 @@
 
 import { useState, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
-import { LIST_EXTRA_COLUMN } from "@song-lists/db/list-extra-column";
+import { LIST_EXTRA_COLUMN } from "@playlist-party/db/list-extra-column";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

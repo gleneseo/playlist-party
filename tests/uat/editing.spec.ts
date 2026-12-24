@@ -292,7 +292,7 @@ test.describe("adding a note", () => {
     await expect(noteLines(second)).toHaveCount(3);
     await withDatabase(async (pool) => {
       const { rows } = await pool.query<{ body: string }>(
-        "select body from song_lists.song_notes where song_id = $1 order by id",
+        "select body from playlist_party.song_notes where song_id = $1 order by id",
         [song.id],
       );
       const bodies = rows.map((row) => row.body);
@@ -343,7 +343,7 @@ test.describe("adding a note", () => {
       .poll(async () => {
         const bodies = await withDatabase(async (pool) => {
           const { rows } = await pool.query<{ body: string }>(
-            "select body from song_lists.song_notes where song_id = $1",
+            "select body from playlist_party.song_notes where song_id = $1",
             [song.id],
           );
           return rows.map((row) => row.body);
@@ -619,8 +619,8 @@ test.describe("an admin editing an artist or a production", () => {
     const name = `Zz Uat Film ${String(Date.now())}`;
     const id = await withDatabase(async (pool) => {
       const { rows } = await pool.query<{ id: number }>(
-        `insert into song_lists.productions (name, release_year, type_id, created_by, updated_by)
-         select $1, 1980, t.id, u.id, u.id from song_lists.production_types t, song_lists.users u
+        `insert into playlist_party.productions (name, release_year, type_id, created_by, updated_by)
+         select $1, 1980, t.id, u.id, u.id from playlist_party.production_types t, playlist_party.users u
          where t.name = 'Film' and u.name = 'Al' returning id`,
         [name],
       );
@@ -730,10 +730,13 @@ test.describe("an admin deleting a song, an artist, or a production", () => {
     ).toHaveCount(0);
 
     await withDatabase(async (pool) => {
-      await pool.query("delete from song_lists.list_songs where song_id = $1", [
+      await pool.query(
+        "delete from playlist_party.list_songs where song_id = $1",
+        [song.id],
+      );
+      await pool.query("delete from playlist_party.songs where id = $1", [
         song.id,
       ]);
-      await pool.query("delete from song_lists.songs where id = $1", [song.id]);
     });
     await page.reload();
     await page.getByRole("button", { name: "Edit" }).click();
@@ -760,8 +763,8 @@ test.describe("an admin deleting a song, an artist, or a production", () => {
     const name = `Zz Uat Empty Film ${String(Date.now())}`;
     const id = await withDatabase(async (pool) => {
       const { rows } = await pool.query<{ id: number }>(
-        `insert into song_lists.productions (name, release_year, type_id, created_by, updated_by)
-         select $1, 1980, t.id, u.id, u.id from song_lists.production_types t, song_lists.users u
+        `insert into playlist_party.productions (name, release_year, type_id, created_by, updated_by)
+         select $1, 1980, t.id, u.id, u.id from playlist_party.production_types t, playlist_party.users u
          where t.name = 'Film' and u.name = 'Al' returning id`,
         [name],
       );
@@ -777,7 +780,7 @@ test.describe("an admin deleting a song, an artist, or a production", () => {
       async (pool) =>
         (
           await pool.query(
-            "select 1 from song_lists.productions where id = $1",
+            "select 1 from playlist_party.productions where id = $1",
             [id],
           )
         ).rowCount,
@@ -805,7 +808,7 @@ test.describe("an admin editing a song's album details", () => {
         source: string | null;
       }>(
         `select album_name, release_year, details_matched_by, source
-         from song_lists.song_metadata where song_id = $1`,
+         from playlist_party.song_metadata where song_id = $1`,
         [song.id],
       );
 

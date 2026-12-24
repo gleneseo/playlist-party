@@ -9,12 +9,12 @@ describe("loadNearestEnv", () => {
 
   beforeEach(() => {
     vi.stubEnv("DATABASE_URL", "");
-    tempDir = mkdtempSync(join(tmpdir(), "song-lists-load-env-"));
+    tempDir = mkdtempSync(join(tmpdir(), "playlist-party-load-env-"));
   });
 
   afterEach(() => {
     vi.unstubAllEnvs();
-    delete process.env["SONG_LISTS_LOAD_ENV_TEST_VAR"];
+    delete process.env["PLAYLIST_PARTY_LOAD_ENV_TEST_VAR"];
     rmSync(tempDir, { recursive: true, force: true });
   });
 
@@ -28,14 +28,14 @@ describe("loadNearestEnv", () => {
 
   it("should load the nearest .env found walking up from the given directory", () => {
     const envPath = join(tempDir, ".env");
-    writeFileSync(envPath, "SONG_LISTS_LOAD_ENV_TEST_VAR=hello\n");
+    writeFileSync(envPath, "PLAYLIST_PARTY_LOAD_ENV_TEST_VAR=hello\n");
     const nested = join(tempDir, "nested", "deeper");
     mkdirSync(nested, { recursive: true });
 
     const loaded = loadNearestEnv(nested);
 
     expect(loaded).toBe(envPath);
-    expect(process.env["SONG_LISTS_LOAD_ENV_TEST_VAR"]).toBe("hello");
+    expect(process.env["PLAYLIST_PARTY_LOAD_ENV_TEST_VAR"]).toBe("hello");
   });
 
   it("should return undefined when no .env exists anywhere up the tree", () => {

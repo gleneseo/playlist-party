@@ -46,7 +46,7 @@ describe("the list queries, against the real schema and seed data", () => {
   describe("the lists themselves", () => {
     it("should list every list, in the order they were created", async () => {
       const { rows } = await pool.query<{ id: number; name: string }>(
-        "select id, name from song_lists.lists order by id",
+        "select id, name from playlist_party.lists order by id",
       );
 
       expect(await lists.getLists()).toEqual(rows);
@@ -58,7 +58,7 @@ describe("the list queries, against the real schema and seed data", () => {
       expect(summary).toMatchObject({ id: masterId, name: "The Master List" });
       expect(summary?.songCount).toBe(
         await count(
-          "select count(*) n from song_lists.list_songs where list_id = $1",
+          "select count(*) n from playlist_party.list_songs where list_id = $1",
           [masterId],
         ),
       );
@@ -76,13 +76,13 @@ describe("the list queries, against the real schema and seed data", () => {
 
       expect(master?.songCount).toBe(
         await count(
-          "select count(*) n from song_lists.list_songs where list_id = $1",
+          "select count(*) n from playlist_party.list_songs where list_id = $1",
           [masterId],
         ),
       );
       expect(master?.yourSongCount).toBe(
         await count(
-          "select count(*) n from song_lists.list_songs where list_id = $1 and created_by = $2",
+          "select count(*) n from playlist_party.list_songs where list_id = $1 and created_by = $2",
           [masterId, al],
         ),
       );
@@ -96,7 +96,7 @@ describe("the list queries, against the real schema and seed data", () => {
     it("should count the whole list for an empty search", async () => {
       expect(await lists.countListEntries(masterId, "", [])).toBe(
         await count(
-          "select count(*) n from song_lists.list_songs where list_id = $1",
+          "select count(*) n from playlist_party.list_songs where list_id = $1",
           [masterId],
         ),
       );
@@ -104,9 +104,9 @@ describe("the list queries, against the real schema and seed data", () => {
 
     it("should find an artist who spells a letter with a symbol by the plain letter", async () => {
       const expected = await count(
-        `select count(*) n from song_lists.list_songs ls
-         join song_lists.songs s on s.id = ls.song_id
-         join song_lists.artists a on a.id = s.artist_id
+        `select count(*) n from playlist_party.list_songs ls
+         join playlist_party.songs s on s.id = ls.song_id
+         join playlist_party.artists a on a.id = s.artist_id
          where ls.list_id = $1 and a.name = 'Too $hort'`,
         [masterId],
       );
@@ -150,9 +150,9 @@ describe("the list queries, against the real schema and seed data", () => {
       "should treat %s in a search as that character, not as a pattern",
       async (character) => {
         const expected = await count(
-          `select count(*) n from song_lists.list_songs ls
-           join song_lists.songs s on s.id = ls.song_id
-           join song_lists.artists a on a.id = s.artist_id
+          `select count(*) n from playlist_party.list_songs ls
+           join playlist_party.songs s on s.id = ls.song_id
+           join playlist_party.artists a on a.id = s.artist_id
            where ls.list_id = $1
              and (strpos(s.title, $2) > 0 or strpos(a.name, $2) > 0)`,
           [masterId, character],
@@ -260,9 +260,9 @@ describe("the list queries, against the real schema and seed data", () => {
         300,
       );
       const expected = await orderOf(
-        `select ls.id from song_lists.list_songs ls
-         join song_lists.songs s on s.id = ls.song_id
-         join song_lists.artists a on a.id = s.artist_id
+        `select ls.id from playlist_party.list_songs ls
+         join playlist_party.songs s on s.id = ls.song_id
+         join playlist_party.artists a on a.id = s.artist_id
          where ls.list_id = $1
          order by ${artistKey},
                   ${titleKey}, ls.id
@@ -284,8 +284,8 @@ describe("the list queries, against the real schema and seed data", () => {
           40,
         );
         const expected = await orderOf(
-          `select ls.id from song_lists.list_songs ls
-           join song_lists.songs s on s.id = ls.song_id
+          `select ls.id from playlist_party.list_songs ls
+           join playlist_party.songs s on s.id = ls.song_id
            where ls.list_id = $1
            order by ${titleKey} ${direction}, ls.id asc
            limit 40`,
@@ -307,7 +307,7 @@ describe("the list queries, against the real schema and seed data", () => {
           60,
         );
         const expected = await orderOf(
-          `select id from song_lists.list_songs where list_id = $1
+          `select id from playlist_party.list_songs where list_id = $1
            order by created_at ${direction}, id ${direction} limit 60`,
           [masterId],
         );
@@ -348,12 +348,12 @@ describe("the list queries, against the real schema and seed data", () => {
         400,
       );
       const expected = await orderOf(
-        `select ls.id from song_lists.list_songs ls
-         join song_lists.songs s on s.id = ls.song_id
+        `select ls.id from playlist_party.list_songs ls
+         join playlist_party.songs s on s.id = ls.song_id
          where ls.list_id = $1
          order by lower((select string_agg(u.name, ', ' order by lower(u.name), u.id)
-                         from song_lists.song_advocates sa
-                         join song_lists.users u on u.id = sa.user_id
+                         from playlist_party.song_advocates sa
+                         join playlist_party.users u on u.id = sa.user_id
                          where sa.song_id = s.id)) nulls last,
                   ${titleKey}, ls.id
          limit 400`,
@@ -367,15 +367,15 @@ describe("the list queries, against the real schema and seed data", () => {
       // Every seeded song has an advocate, so add one that doesn't.
       const al = await userId(pool, "Al");
       const { rows: artist } = await pool.query<{ id: number }>(
-        "insert into song_lists.artists (name, created_by, updated_by) values ('Zz Nobody Backs Me', $1, $1) returning id",
+        "insert into playlist_party.artists (name, created_by, updated_by) values ('Zz Nobody Backs Me', $1, $1) returning id",
         [al],
       );
       const { rows: song } = await pool.query<{ id: number }>(
-        "insert into song_lists.songs (title, artist_id, created_by, updated_by) values ('Zz Unloved Song', $1, $2, $2) returning id",
+        "insert into playlist_party.songs (title, artist_id, created_by, updated_by) values ('Zz Unloved Song', $1, $2, $2) returning id",
         [artist[0]?.id, al],
       );
       await pool.query(
-        "insert into song_lists.list_songs (list_id, song_id, created_by, updated_by) values ($1, $2, $3, $3)",
+        "insert into playlist_party.list_songs (list_id, song_id, created_by, updated_by) values ($1, $2, $3, $3)",
         [masterId, song[0]?.id, al],
       );
 
@@ -421,7 +421,7 @@ describe("the list queries, against the real schema and seed data", () => {
   describe("a list that shows productions", () => {
     it("should load each song's productions, and sort by them", async () => {
       const { rows } = await pool.query<{ id: number }>(
-        `select id from song_lists.lists where 'productions' = any(extra_columns) limit 1`,
+        `select id from playlist_party.lists where 'productions' = any(extra_columns) limit 1`,
       );
       const listId = rows[0]?.id;
 
@@ -445,7 +445,7 @@ describe("the list queries, against the real schema and seed data", () => {
 
     const soundtrackList = async () => {
       const { rows } = await pool.query<{ id: number }>(
-        "select id from song_lists.lists where name = 'Best Soundtrack Yams'",
+        "select id from playlist_party.lists where name = 'Best Soundtrack Yams'",
       );
       const id = rows[0]?.id as number;
       const summary = await lists.getListSummary(id);
@@ -467,12 +467,12 @@ describe("the list queries, against the real schema and seed data", () => {
         );
         const expected = (
           await pool.query<{ id: number }>(
-            `select ls.id from song_lists.list_songs ls
-             join song_lists.songs s on s.id = ls.song_id
+            `select ls.id from playlist_party.list_songs ls
+             join playlist_party.songs s on s.id = ls.song_id
              where ls.list_id = $1
              order by (select min(lower(regexp_replace(p.name, '^(the|an|a|tha)\\s+(.+)$', '\\2, \\1', 'i')))
-                       from song_lists.song_productions sp
-                       join song_lists.productions p on p.id = sp.production_id
+                       from playlist_party.song_productions sp
+                       join playlist_party.productions p on p.id = sp.production_id
                        where sp.song_id = s.id) ${direction} nulls last,
                       lower(regexp_replace(s.title, '^(the|an|a|tha)\\s+(.+)$', '\\2, \\1', 'i')), ls.id`,
             [id],
@@ -492,11 +492,11 @@ describe("the list queries, against the real schema and seed data", () => {
         production: string;
       }>(
         `select ls.id entry, s.title, a.name artist, p.name production
-         from song_lists.list_songs ls
-         join song_lists.songs s on s.id = ls.song_id
-         join song_lists.artists a on a.id = s.artist_id
-         join song_lists.song_productions sp on sp.song_id = s.id
-         join song_lists.productions p on p.id = sp.production_id
+         from playlist_party.list_songs ls
+         join playlist_party.songs s on s.id = ls.song_id
+         join playlist_party.artists a on a.id = s.artist_id
+         join playlist_party.song_productions sp on sp.song_id = s.id
+         join playlist_party.productions p on p.id = sp.production_id
          where ls.list_id = $1`,
         [id],
       );
