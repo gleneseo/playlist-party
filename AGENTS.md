@@ -170,9 +170,9 @@ layout on a phone -- take them into account in the same change:
 3. Run the affected specs before calling the work done:
    `npm run test:uat -- <spec name>`. After a change to the app, the
    build must be redone, so leave `UAT_SKIP_BUILD` unset; it reuses the
-   last build and would test the old code. Run the whole suite
-   (`npm run test:uat`) when a change reaches shared things like the top bar,
-   the shared `Button`, or the layout.
+   last build and would test the old code.
+4. Run the whole suite (`npm run test:uat`) and get it passing before pushing.
+   CI only type-checks these tests, so nothing else will catch a failure.
 
 How they are written:
 
