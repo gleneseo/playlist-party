@@ -1,4 +1,5 @@
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
+import { MissingPage } from "@/components/missing-page";
 import { ArtistDetailsPanel } from "@/components/artists/artist-details-panel";
 import { getSession } from "@/lib/auth/auth";
 import { getArtistDetails } from "@/lib/queries/artist-details";
@@ -44,7 +45,7 @@ async function ArtistDetailsLoader({
   }
 
   if (whenMissing === "not-found") {
-    notFound();
+    return <MissingPage />;
   }
 
   return (

@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { AdminOnly } from "@/components/admin-only";
 import { Button } from "@/components/ui/button";
-import { requireAdmin } from "@/lib/auth/require-admin";
 import { getUsers } from "@/lib/queries/users";
 import { countLabel } from "@/lib/text/count-label";
 
 const metadata: Metadata = { title: "Users" };
 
 async function Users() {
-  await requireAdmin();
   const users = await getUsers();
 
   return (
@@ -53,7 +52,7 @@ export default function UsersPage() {
       <Suspense
         fallback={<p className="mt-6 text-muted-foreground">Loading users…</p>}
       >
-        <Users />
+        <AdminOnly>{() => <Users />}</AdminOnly>
       </Suspense>
     </main>
   );

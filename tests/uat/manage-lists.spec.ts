@@ -60,15 +60,6 @@ test.describe("the manage lists page", () => {
 });
 
 test.describe("admin list pages that are not there for this visitor", () => {
-  // Asking for an admin page as a non-admin answers with the not-found page,
-  // and the check that runs inside a streamed section can make React report
-  // error #419 ("the server could not finish this Suspense boundary") while it
-  // redoes that section in the browser. Nothing shows, so the error is allowed
-  // for these tests only (see "pages that aren't there" in navigation).
-  test.use({
-    allowedErrors: [/React error #419|could not finish this Suspense boundary/],
-  });
-
   for (const role of ["manager", "user"] as const) {
     test(`a ${role} has no Manage lists button and gets the not-found page`, async ({
       as,

@@ -1,6 +1,6 @@
 {
   "name": "@playlist-party/song-metadata",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "type": "module",
   "exports": {
@@ -20,7 +20,7 @@
     "check-seed-art": "tsx src/check-seed-art.ts"
   },
   "dependencies": {
-    "@playlist-party/db": "0.7.0",
+    "@playlist-party/db": "0.7.1",
     "drizzle-orm": "^0.45.4"
   }
 }

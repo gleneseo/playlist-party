@@ -674,9 +674,7 @@ test.describe("an admin deleting a song, an artist, or a production", () => {
       page.getByRole("link", { name: song.title, exact: true }),
     ).toHaveCount(0);
     await page.goto(`/song/${String(song.id)}`);
-    await expect(
-      page.getByText(/could not be found|404/i).first(),
-    ).toBeVisible();
+    await expect(page.getByText("This page could not be found")).toBeVisible();
   });
 
   test("deletes a song from its own page, and lands on the dashboard", async ({
@@ -745,9 +743,7 @@ test.describe("an admin deleting a song, an artist, or a production", () => {
 
     await expect(page).toHaveURL(/\/dashboard$/);
     await page.goto(`/artist/${String(song.artistId)}`);
-    await expect(
-      page.getByRole("heading", { name: song.artist, level: 1 }),
-    ).toHaveCount(0);
+    await expect(page.getByText("This page could not be found")).toBeVisible();
   });
 
   test("won't delete a production songs are linked to, but deletes an empty one", async ({

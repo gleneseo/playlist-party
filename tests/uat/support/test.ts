@@ -7,14 +7,6 @@ import {
 import { withOwnAddress } from "./app.js";
 import { PEOPLE, SEED_PASSWORD, type Role } from "./people.js";
 
-interface Options {
-  /**
-   * Errors a test expects its pages to raise, as patterns: the rare test that
-   * is about something known to. Anything else still fails it.
-   */
-  allowedErrors: RegExp[];
-}
-
 interface Fixtures {
   /**
    * A new page, already signed in as the seeded person with that role. It is
@@ -27,7 +19,8 @@ interface Fixtures {
   /**
    * Uncaught errors in any page the test opened, and server errors (5xx) any
    * of them was answered with. Every test checks that there were none, so a
-   * page that quietly breaks fails the journey it's on.
+   * page that quietly breaks fails the journey it's on. There is no way to
+   * allow one: fix the page instead.
    */
   pageErrors: string[];
 }
@@ -44,9 +37,7 @@ function watch(context: BrowserContext, errors: string[]): void {
   });
 }
 
-const test = base.extend<Fixtures & Options>({
-  allowedErrors: [[], { option: true }],
-
+const test = base.extend<Fixtures>({
   // Every browser a test opens, including the built-in one, gets its own
   // address (see `withOwnAddress`).
   context: async ({ context, pageErrors }, use) => {
@@ -56,16 +47,14 @@ const test = base.extend<Fixtures & Options>({
   },
 
   pageErrors: [
-    async ({ allowedErrors }, use) => {
+    // Playwright reads the fixtures a function needs from this pattern.
+    // eslint-disable-next-line no-empty-pattern
+    async ({}, use) => {
       const errors: string[] = [];
 
       await use(errors);
 
-      const unexpected = errors.filter(
-        (error) => !allowedErrors.some((allowed) => allowed.test(error)),
-      );
-
-      expect(unexpected, "uncaught errors or server errors").toEqual([]);
+      expect(errors, "uncaught errors or server errors").toEqual([]);
     },
     { auto: true },
   ],

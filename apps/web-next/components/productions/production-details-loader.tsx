@@ -1,4 +1,5 @@
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
+import { MissingPage } from "@/components/missing-page";
 import { ProductionDetailsPanel } from "@/components/productions/production-details-panel";
 import { getSession } from "@/lib/auth/auth";
 import { getProductionDetails } from "@/lib/queries/production-details";
@@ -46,7 +47,7 @@ async function ProductionDetailsLoader({
   }
 
   if (whenMissing === "not-found") {
-    notFound();
+    return <MissingPage />;
   }
 
   return (

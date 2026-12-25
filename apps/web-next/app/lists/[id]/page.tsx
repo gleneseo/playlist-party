@@ -1,7 +1,8 @@
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ListSearch } from "@/components/lists/list-search";
 import { ListSongTable } from "@/components/lists/list-song-table";
+import { MissingPage } from "@/components/missing-page";
 import { PaginationNav } from "@/components/pagination-nav";
 import { getSession } from "@/lib/auth/auth";
 import { paginate } from "@/lib/dashboard/pagination";
@@ -31,7 +32,7 @@ async function List({ params, searchParams }: PageProps<"/lists/[id]">) {
     : null;
 
   if (!summary) {
-    notFound();
+    return <MissingPage />;
   }
 
   const { extraColumns } = summary;

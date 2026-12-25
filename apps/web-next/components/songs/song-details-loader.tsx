@@ -1,5 +1,6 @@
 import { USER_ROLE } from "@playlist-party/db/user-role";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
+import { MissingPage } from "@/components/missing-page";
 import { SongDetailsPanel } from "@/components/songs/song-details-panel";
 import { getSession } from "@/lib/auth/auth";
 import { getSongDetails } from "@/lib/queries/song-details";
@@ -50,7 +51,7 @@ async function SongDetailsLoader({
   }
 
   if (whenMissing === "not-found") {
-    notFound();
+    return <MissingPage />;
   }
 
   return (

@@ -170,9 +170,9 @@ layout on a phone -- take them into account in the same change:
 3. Run the affected specs before calling the work done:
    `npm run test:uat -- <spec name>`. After a change to the app, the
    build must be redone, so leave `UAT_SKIP_BUILD` unset; it reuses the
-   last build and would test the old code. Run the whole suite
-   (`npm run test:uat`) when a change reaches shared things like the top bar,
-   the shared `Button`, or the layout.
+   last build and would test the old code.
+4. Run the whole suite (`npm run test:uat`) and get it passing before pushing.
+   CI only type-checks these tests, so nothing else will catch a failure.
 
 How they are written:
 
@@ -184,9 +184,13 @@ How they are written:
 - Use the helpers in `support/` (`as(role)` to be signed in as the seed
   admin, manager, or user; `arrangeSong` and `idOf` for data of your own).
   Each test arranges its own data and doesn't rely on another test's.
-- An uncaught page error or a 5xx response fails a test. Don't silence one
-  for a whole file; where one is truly expected, allow it for those tests
-  only, with a comment saying why.
+- An uncaught page error or a 5xx response fails a test, with no way to allow
+  one, and no test is retried. A test that fails only sometimes has found a
+  real problem: reproduce it (slowing the browser down often does it) and fix
+  the cause.
+- Under a `<Suspense>`, show a missing page with `<MissingPage />`, never
+  `notFound()`, and guard an admin page with `<AdminOnly>`. Calling
+  `notFound()` there raises an uncaught error on some loads.
 - A real gap found by a test is fixed, or marked `test.fixme` with a comment
   saying what is wrong and when to remove the `fixme`. Never delete a test
   to make a run pass.
